@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProjectHub - Modern Project Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>ProjectHub</span>
+                </div>
+                <button class="mobile-toggle" id="sidebarToggle">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- User Profile -->
+            <div class="user-profile">
+                <div class="user-avatar" id="userAvatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <h4 id="userName">John Doe</h4>
+                    <span id="userRole">Project Manager</span>
+                </div>
+                <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-view="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </li>
+                    <li class="nav-item" data-view="projects">
+                        <i class="fas fa-folder-open"></i>
+                        <span>Projects</span>
+                        <span class="badge" id="projectCount">0</span>
+                    </li>
+                    <li class="nav-item" data-view="tasks">
+                        <i class="fas fa-tasks"></i>
+                        <span>Tasks</span>
+                        <span class="badge" id="taskCount">0</span>
+                    </li>
+                    <li class="nav-item" data-view="team">
+                        <i class="fas fa-users"></i>
+                        <span>Team</span>
+                        <span class="badge" id="teamCount">0</span>
+                    </li>
+                    <li class="nav-item" data-view="calendar">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Calendar</span>
+                    </li>
+                    <li class="nav-item" data-view="analytics">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Projects List -->
+            <div class="sidebar-section">
+                <div class="section-header">
+                    <h4>Projects</h4>
+                    <button class="btn-icon-small" id="addProjectBtn" title="Add Project">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <ul class="project-list" id="sidebarProjectList">
+                    <!-- Projects will be dynamically added -->
+                </ul>
+            </div>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+                <button class="btn-secondary full-width" id="settingsBtn">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="globalSearch" placeholder="Search projects, tasks, or team members...">
+                    </div>
+                </div>
+                <div class="top-bar-right">
+                    <button class="btn-icon" id="notificationsBtn" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <button class="btn-primary" id="createTaskBtn">
+                        <i class="fas fa-plus"></i> New Task
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <div class="view-container active" id="dashboardView">
+                <div class="view-header">
+                    <h1>Dashboard</h1>
+                    <div class="view-actions">
+                        <select class="filter-select" id="dashboardFilter">
+                            <option value="all">All Time</option>
+                            <option value="today">Today</option>
+                            <option value="week" selected>This Week</option>
+                            <option value="month">This Month</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-folder-open"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="statTotalProjects">0</h3>
+                            <p>Total Projects</p>
+                        </div>
+                        <div class="stat-trend up">
+                            <i class="fas fa-arrow-up"></i> 12%
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="statCompletedTasks">0</h3>
+                            <p>Completed Tasks</p>
+                        </div>
+                        <div class="stat-trend up">
+                            <i class="fas fa-arrow-up"></i> 8%
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="statInProgress">0</h3>
+                            <p>In Progress</p>
+                        </div>
+                        <div class="stat-trend down">
+                            <i class="fas fa-arrow-down"></i> 3%
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="statTeamMembers">0</h3>
+                            <p>Team Members</p>
+                        </div>
+                        <div class="stat-trend up">
+                            <i class="fas fa-arrow-up"></i> 5%
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Projects -->
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Recent Projects</h2>
+                        <button class="btn-text" onclick="switchView('projects')">View All</button>
+                    </div>
+                    <div class="projects-grid" id="recentProjects">
+                        <!-- Recent projects will be added here -->
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Recent Activity</h2>
+                    </div>
+                    <div class="activity-list" id="recentActivity">
+                        <!-- Activity items will be added here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects View -->
+            <div class="view-container" id="projectsView">
+                <div class="view-header">
+                    <h1>Projects</h1>
+                    <div class="view-actions">
+                        <div class="view-toggles">
+                            <button class="view-toggle-btn active" data-view-type="grid">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button class="view-toggle-btn" data-view-type="list">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                        <select class="filter-select" id="projectStatusFilter">
+                            <option value="all">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="completed">Completed</option>
+                            <option value="on-hold">On Hold</option>
+                        </select>
+                        <button class="btn-primary" id="newProjectBtn">
+                            <i class="fas fa-plus"></i> New Project
+                        </button>
+                    </div>
+                </div>
+
+                <div class="projects-container grid-view" id="projectsContainer">
+                    <!-- Projects will be dynamically added -->
+                </div>
+            </div>
+
+            <!-- Tasks View (Kanban Board) -->
+            <div class="view-container" id="tasksView">
+                <div class="view-header">
+                    <h1>Task Board</h1>
+                    <div class="view-actions">
+                        <select class="filter-select" id="taskProjectFilter">
+                            <option value="all">All Projects</option>
+                        </select>
+                        <select class="filter-select" id="taskPriorityFilter">
+                            <option value="all">All Priorities</option>
+                            <option value="high">High Priority</option>
+                            <option value="medium">Medium Priority</option>
+                            <option value="low">Low Priority</option>
+                        </select>
+                        <button class="btn-primary" id="newTaskBtn">
+                            <i class="fas fa-plus"></i> New Task
+                        </button>
+                    </div>
+                </div>
+
+                <div class="kanban-board" id="kanbanBoard">
+                    <div class="kanban-column" data-status="todo">
+                        <div class="column-header">
+                            <div class="column-title">
+                                <span class="column-icon">📋</span>
+                                <h3>To Do</h3>
+                                <span class="task-count" id="todoCount">0</span>
+                            </div>
+                            <button class="btn-icon-small" onclick="addTaskToColumn('todo')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="column-tasks" id="todoTasks">
+                            <!-- Tasks will be added here -->
+                        </div>
+                    </div>
+
+                    <div class="kanban-column" data-status="in-progress">
+                        <div class="column-header">
+                            <div class="column-title">
+                                <span class="column-icon">🔄</span>
+                                <h3>In Progress</h3>
+                                <span class="task-count" id="inProgressCount">0</span>
+                            </div>
+                            <button class="btn-icon-small" onclick="addTaskToColumn('in-progress')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="column-tasks" id="inProgressTasks">
+                            <!-- Tasks will be added here -->
+                        </div>
+                    </div>
+
+                    <div class="kanban-column" data-status="review">
+                        <div class="column-header">
+                            <div class="column-title">
+                                <span class="column-icon">👁️</span>
+                                <h3>Review</h3>
+                                <span class="task-count" id="reviewCount">0</span>
+                            </div>
+                            <button class="btn-icon-small" onclick="addTaskToColumn('review')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="column-tasks" id="reviewTasks">
+                            <!-- Tasks will be added here -->
+                        </div>
+                    </div>
+
+                    <div class="kanban-column" data-status="done">
+                        <div class="column-header">
+                            <div class="column-title">
+                                <span class="column-icon">✅</span>
+                                <h3>Done</h3>
+                                <span class="task-count" id="doneCount">0</span>
+                            </div>
+                            <button class="btn-icon-small" onclick="addTaskToColumn('done')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="column-tasks" id="doneTasks">
+                            <!-- Tasks will be added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team View -->
+            <div class="view-container" id="teamView">
+                <div class="view-header">
+                    <h1>Team Members</h1>
+                    <div class="view-actions">
+                        <button class="btn-primary" id="addTeamMemberBtn">
+                            <i class="fas fa-user-plus"></i> Add Member
+                        </button>
+                    </div>
+                </div>
+
+                <div class="team-grid" id="teamGrid">
+                    <!-- Team members will be added here -->
+                </div>
+            </div>
+
+            <!-- Calendar View -->
+            <div class="view-container" id="calendarView">
+                <div class="view-header">
+                    <h1>Calendar</h1>
+                    <div class="view-actions">
+                        <button class="btn-secondary">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button class="btn-icon" id="prevMonth">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <h2 id="currentMonth">January 2024</h2>
+                        <button class="btn-icon" id="nextMonth">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Calendar will be rendered here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics View -->
+            <div class="view-container" id="analyticsView">
+                <div class="view-header">
+                    <h1>Analytics</h1>
+                    <div class="view-actions">
+                        <select class="filter-select">
+                            <option value="week">Last 7 Days</option>
+                            <option value="month" selected>Last 30 Days</option>
+                            <option value="year">Last Year</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="chart-card">
+                        <h3>Project Progress</h3>
+                        <div class="progress-chart" id="progressChart">
+                            <!-- Progress chart -->
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Task Distribution</h3>
+                        <div class="pie-chart" id="taskDistribution">
+                            <!-- Pie chart -->
+                        </div>
+                    </div>
+
+                    <div class="chart-card full-width">
+                        <h3>Team Performance</h3>
+                        <div class="performance-chart" id="performanceChart">
+                            <!-- Performance chart -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Project Modal -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="projectModalTitle">Create New Project</h2>
+                <button class="close-modal" onclick="closeModal('projectModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="projectForm">
+                    <div class="form-group">
+                        <label>Project Name <span class="required">*</span></label>
+                        <input type="text" id="projectName" required placeholder="Enter project name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="projectDescription" rows="4" placeholder="Project description..."></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <input type="date" id="projectStartDate">
+                        </div>
+                        <div class="form-group">
+                            <label>Due Date</label>
+                            <input type="date" id="projectDueDate">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="projectStatus">
+                                <option value="active">Active</option>
+                                <option value="completed">Completed</option>
+                                <option value="on-hold">On Hold</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Priority</label>
+                            <select id="projectPriority">
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Team Members</label>
+                        <div class="member-select" id="projectMembers">
+                            <!-- Team members checkboxes -->
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Color</label>
+                        <div class="color-picker">
+                            <input type="color" id="projectColor" value="#667eea">
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" onclick="closeModal('projectModal')">Cancel</button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i> Save Project
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Modal -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="taskModalTitle">Create New Task</h2>
+                <button class="close-modal" onclick="closeModal('taskModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label>Task Title <span class="required">*</span></label>
+                        <input type="text" id="taskTitle" required placeholder="Enter task title">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="taskDescription" rows="4" placeholder="Task description..."></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Project <span class="required">*</span></label>
+                            <select id="taskProject" required>
+                                <option value="">Select Project</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="taskStatus">
+                                <option value="todo">To Do</option>
+                                <option value="in-progress">In Progress</option>
+                                <option value="review">Review</option>
+                                <option value="done">Done</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Priority</label>
+                            <select id="taskPriority">
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Due Date</label>
+                            <input type="date" id="taskDueDate">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Assigned To</label>
+                        <select id="taskAssignee">
+                            <option value="">Select Member</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tags</label>
+                        <input type="text" id="taskTags" placeholder="Enter tags separated by comma">
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" onclick="closeModal('taskModal')">Cancel</button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i> Save Task
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Member Modal -->
+    <div class="modal" id="teamMemberModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Team Member</h2>
+                <button class="close-modal" onclick="closeModal('teamMemberModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="teamMemberForm">
+                    <div class="form-group">
+                        <label>Full Name <span class="required">*</span></label>
+                        <input type="text" id="memberName" required placeholder="Enter full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email <span class="required">*</span></label>
+                        <input type="email" id="memberEmail" required placeholder="email@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Role</label>
+                        <select id="memberRole">
+                            <option value="developer">Developer</option>
+                            <option value="designer">Designer</option>
+                            <option value="manager">Project Manager</option>
+                            <option value="qa">QA Tester</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Avatar Color</label>
+                        <div class="color-options">
+                            <div class="color-option" data-color="#667eea" style="background: #667eea;"></div>
+                            <div class="color-option" data-color="#f093fb" style="background: #f093fb;"></div>
+                            <div class="color-option" data-color="#4facfe" style="background: #4facfe;"></div>
+                            <div class="color-option" data-color="#43e97b" style="background: #43e97b;"></div>
+                            <div class="color-option" data-color="#fa709a" style="background: #fa709a;"></div>
+                            <div class="color-option" data-color="#feca57" style="background: #feca57;"></div>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" onclick="closeModal('teamMemberModal')">Cancel</button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-user-plus"></i> Add Member
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Action completed successfully!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

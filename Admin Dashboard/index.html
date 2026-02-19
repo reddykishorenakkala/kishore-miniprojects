@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Admin Dashboard - Analytics & Control Center</title>
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Chart.js for beautiful charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- ApexCharts for advanced visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    
+    <!-- Feather Icons -->
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Main Container -->
+    <div class="dashboard-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i data-feather="zap"></i>
+                    </div>
+                    <span class="logo-text">NEXUS</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i data-feather="chevrons-left"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">MAIN</span>
+                    <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                        <i data-feather="grid"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#analytics" class="nav-item" data-page="analytics">
+                        <i data-feather="bar-chart-2"></i>
+                        <span>Analytics</span>
+                    </a>
+                    <a href="#users" class="nav-item" data-page="users">
+                        <i data-feather="users"></i>
+                        <span>Users</span>
+                        <span class="badge">127</span>
+                    </a>
+                    <a href="#products" class="nav-item" data-page="products">
+                        <i data-feather="package"></i>
+                        <span>Products</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <span class="nav-section-title">MANAGEMENT</span>
+                    <a href="#orders" class="nav-item" data-page="orders">
+                        <i data-feather="shopping-cart"></i>
+                        <span>Orders</span>
+                        <span class="badge notification">12</span>
+                    </a>
+                    <a href="#transactions" class="nav-item" data-page="transactions">
+                        <i data-feather="credit-card"></i>
+                        <span>Transactions</span>
+                    </a>
+                    <a href="#reports" class="nav-item" data-page="reports">
+                        <i data-feather="file-text"></i>
+                        <span>Reports</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <span class="nav-section-title">SETTINGS</span>
+                    <a href="#settings" class="nav-item" data-page="settings">
+                        <i data-feather="settings"></i>
+                        <span>Settings</span>
+                    </a>
+                    <a href="#help" class="nav-item" data-page="help">
+                        <i data-feather="help-circle"></i>
+                        <span>Help Center</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://i.pravatar.cc/150?img=33" alt="User" class="user-avatar">
+                    <div class="user-info">
+                        <div class="user-name">Alex Morgan</div>
+                        <div class="user-role">Administrator</div>
+                    </div>
+                    <button class="user-menu-btn">
+                        <i data-feather="more-vertical"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Top Header Bar -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i data-feather="menu"></i>
+                    </button>
+                    <div class="search-container">
+                        <i data-feather="search"></i>
+                        <input type="text" placeholder="Search anything..." class="search-input">
+                        <kbd class="search-kbd">⌘K</kbd>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="header-btn" id="themeToggle" title="Toggle Theme">
+                            <i data-feather="sun"></i>
+                        </button>
+                        <button class="header-btn notification-btn" title="Notifications">
+                            <i data-feather="bell"></i>
+                            <span class="notification-dot"></span>
+                        </button>
+                        <button class="header-btn" title="Messages">
+                            <i data-feather="mail"></i>
+                        </button>
+                        <button class="header-btn" title="Calendar">
+                            <i data-feather="calendar"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Dashboard Content -->
+            <div class="content-area" id="contentArea">
+                
+                <!-- Dashboard Page -->
+                <div class="page active" id="dashboard-page">
+                    
+                    <!-- Page Header -->
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">Dashboard Overview</h1>
+                            <p class="page-subtitle">Welcome back, Alex! Here's what's happening today.</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-outline">
+                                <i data-feather="download"></i>
+                                Export
+                            </button>
+                            <button class="btn btn-primary">
+                                <i data-feather="plus"></i>
+                                New Report
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card revenue">
+                            <div class="stat-header">
+                                <span class="stat-label">Total Revenue</span>
+                                <div class="stat-icon">
+                                    <i data-feather="dollar-sign"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value">$124,563</div>
+                            <div class="stat-footer">
+                                <span class="stat-change positive">
+                                    <i data-feather="trending-up"></i>
+                                    +12.5%
+                                </span>
+                                <span class="stat-period">vs last month</span>
+                            </div>
+                            <div class="stat-chart" id="revenueSparkline"></div>
+                        </div>
+                        
+                        <div class="stat-card users">
+                            <div class="stat-header">
+                                <span class="stat-label">Active Users</span>
+                                <div class="stat-icon">
+                                    <i data-feather="users"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value">8,427</div>
+                            <div class="stat-footer">
+                                <span class="stat-change positive">
+                                    <i data-feather="trending-up"></i>
+                                    +8.2%
+                                </span>
+                                <span class="stat-period">vs last month</span>
+                            </div>
+                            <div class="stat-chart" id="usersSparkline"></div>
+                        </div>
+                        
+                        <div class="stat-card orders">
+                            <div class="stat-header">
+                                <span class="stat-label">Total Orders</span>
+                                <div class="stat-icon">
+                                    <i data-feather="shopping-bag"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value">2,847</div>
+                            <div class="stat-footer">
+                                <span class="stat-change negative">
+                                    <i data-feather="trending-down"></i>
+                                    -3.1%
+                                </span>
+                                <span class="stat-period">vs last month</span>
+                            </div>
+                            <div class="stat-chart" id="ordersSparkline"></div>
+                        </div>
+                        
+                        <div class="stat-card conversion">
+                            <div class="stat-header">
+                                <span class="stat-label">Conversion Rate</span>
+                                <div class="stat-icon">
+                                    <i data-feather="activity"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value">4.89%</div>
+                            <div class="stat-footer">
+                                <span class="stat-change positive">
+                                    <i data-feather="trending-up"></i>
+                                    +2.4%
+                                </span>
+                                <span class="stat-period">vs last month</span>
+                            </div>
+                            <div class="stat-chart" id="conversionSparkline"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Charts Section -->
+                    <div class="charts-row">
+                        <div class="chart-card main-chart">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Revenue Analytics</h3>
+                                    <p class="card-subtitle">Monthly performance overview</p>
+                                </div>
+                                <div class="chart-controls">
+                                    <button class="chart-btn active">Week</button>
+                                    <button class="chart-btn">Month</button>
+                                    <button class="chart-btn">Year</button>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="revenueChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-card donut-chart">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Sales Distribution</h3>
+                                    <p class="card-subtitle">By category</p>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <div id="salesDonutChart"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tables and Lists Section -->
+                    <div class="bottom-row">
+                        <div class="data-table-card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Recent Orders</h3>
+                                    <p class="card-subtitle">Latest customer orders</p>
+                                </div>
+                                <button class="btn btn-text">View All</button>
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Order ID</th>
+                                            <th>Customer</th>
+                                            <th>Product</th>
+                                            <th>Date</th>
+                                            <th>Amount</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ordersTableBody">
+                                        <!-- Populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Recent Activity</h3>
+                                    <p class="card-subtitle">What's happening now</p>
+                                </div>
+                            </div>
+                            <div class="activity-list" id="activityList">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <!-- Other Pages (Hidden by Default) -->
+                <div class="page" id="analytics-page">
+                    <div class="page-header">
+                        <h1 class="page-title">Analytics</h1>
+                        <p class="page-subtitle">Detailed performance metrics</p>
+                    </div>
+                    <div class="coming-soon">
+                        <i data-feather="bar-chart-2"></i>
+                        <h2>Advanced Analytics</h2>
+                        <p>Deep dive into your data with comprehensive analytics tools</p>
+                    </div>
+                </div>
+                
+                <div class="page" id="users-page">
+                    <div class="page-header">
+                        <h1 class="page-title">Users Management</h1>
+                        <p class="page-subtitle">Manage your user base</p>
+                    </div>
+                    <div class="coming-soon">
+                        <i data-feather="users"></i>
+                        <h2>User Management</h2>
+                        <p>View, edit, and manage all user accounts</p>
+                    </div>
+                </div>
+                
+            </div>
+            
+        </main>
+        
+    </div>
+    
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    
+</body>
+</html>

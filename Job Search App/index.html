@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobHub - Find Your Dream Career</title>
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Google Fonts - Unique Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <ion-icon name="briefcase"></ion-icon>
+                    <span>JobHub</span>
+                </div>
+                
+                <div class="nav-menu">
+                    <a href="#jobs" class="nav-link active">Find Jobs</a>
+                    <a href="#saved" class="nav-link" id="savedNavLink">
+                        Saved Jobs
+                        <span class="badge" id="savedCountBadge">0</span>
+                    </a>
+                </div>
+                
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <ion-icon name="sunny" class="sun-icon"></ion-icon>
+                        <ion-icon name="moon" class="moon-icon"></ion-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Discover Your Next
+                    <span class="gradient-text">Career Move</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Explore thousands of opportunities from leading companies worldwide.
+                    Your dream job is just a search away.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Search & Filter Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-card">
+                <!-- Search Inputs -->
+                <div class="search-inputs">
+                    <div class="input-group">
+                        <ion-icon name="search-outline"></ion-icon>
+                        <input 
+                            type="text" 
+                            id="searchKeyword" 
+                            placeholder="Job title, keywords, or company"
+                            class="search-input"
+                        >
+                    </div>
+                    
+                    <div class="input-group">
+                        <ion-icon name="location-outline"></ion-icon>
+                        <input 
+                            type="text" 
+                            id="searchLocation" 
+                            placeholder="City, state, or remote"
+                            class="search-input"
+                        >
+                    </div>
+                    
+                    <button class="btn-search" id="searchBtn">
+                        <span>Search Jobs</span>
+                        <ion-icon name="arrow-forward"></ion-icon>
+                    </button>
+                </div>
+                
+                <!-- Filter Toggle -->
+                <button class="filter-toggle" id="filterToggle">
+                    <ion-icon name="options-outline"></ion-icon>
+                    <span>Filters</span>
+                    <ion-icon name="chevron-down-outline" class="chevron"></ion-icon>
+                </button>
+                
+                <!-- Filter Options -->
+                <div class="filter-options" id="filterOptions">
+                    <div class="filter-group">
+                        <label class="filter-label">Job Type</label>
+                        <div class="filter-chips">
+                            <button class="chip active" data-filter="type" data-value="all">All Types</button>
+                            <button class="chip" data-filter="type" data-value="Full-time">Full-time</button>
+                            <button class="chip" data-filter="type" data-value="Part-time">Part-time</button>
+                            <button class="chip" data-filter="type" data-value="Contract">Contract</button>
+                            <button class="chip" data-filter="type" data-value="Remote">Remote</button>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Salary Range</label>
+                        <div class="filter-chips">
+                            <button class="chip active" data-filter="salary" data-value="all">All Ranges</button>
+                            <button class="chip" data-filter="salary" data-value="0-60000">$0 - $60k</button>
+                            <button class="chip" data-filter="salary" data-value="60000-100000">$60k - $100k</button>
+                            <button class="chip" data-filter="salary" data-value="100000-150000">$100k - $150k</button>
+                            <button class="chip" data-filter="salary" data-value="150000-999999">$150k+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Jobs Section -->
+    <section class="jobs-section" id="jobsSection">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Available Positions</h2>
+                    <p class="section-subtitle" id="jobsCount">Showing 0 jobs</p>
+                </div>
+                
+                <div class="sort-controls">
+                    <label class="sort-label">Sort by:</label>
+                    <select class="sort-select" id="sortSelect">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="salary-high">Highest Salary</option>
+                        <option value="salary-low">Lowest Salary</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Jobs Grid -->
+            <div class="jobs-grid" id="jobsGrid">
+                <!-- Jobs will be dynamically rendered here -->
+            </div>
+            
+            <!-- Empty State -->
+            <div class="empty-state hidden" id="emptyState">
+                <div class="empty-icon">
+                    <ion-icon name="search-outline"></ion-icon>
+                </div>
+                <h3>No jobs found</h3>
+                <p>Try adjusting your search or filters to find what you're looking for.</p>
+            </div>
+            
+            <!-- Loading State -->
+            <div class="loading-state hidden" id="loadingState">
+                <div class="loading-spinner"></div>
+                <p>Loading jobs...</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Saved Jobs Section -->
+    <section class="saved-section hidden" id="savedSection">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Saved Jobs</h2>
+                    <p class="section-subtitle" id="savedJobsCount">0 saved jobs</p>
+                </div>
+                
+                <button class="btn-secondary" id="clearSavedBtn">
+                    <ion-icon name="trash-outline"></ion-icon>
+                    Clear All
+                </button>
+            </div>
+            
+            <div class="jobs-grid" id="savedJobsGrid">
+                <!-- Saved jobs will be rendered here -->
+            </div>
+            
+            <!-- Empty Saved State -->
+            <div class="empty-state" id="emptySavedState">
+                <div class="empty-icon">
+                    <ion-icon name="bookmark-outline"></ion-icon>
+                </div>
+                <h3>No saved jobs yet</h3>
+                <p>Start saving jobs you're interested in to view them here later.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Job Detail Modal -->
+    <div class="modal" id="jobModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <ion-icon name="close"></ion-icon>
+            </button>
+            
+            <div class="modal-body">
+                <!-- Company Logo & Info -->
+                <div class="modal-header">
+                    <div class="company-logo" id="modalCompanyLogo">
+                        <ion-icon name="business"></ion-icon>
+                    </div>
+                    <div class="modal-header-info">
+                        <h2 class="modal-title" id="modalTitle">Job Title</h2>
+                        <div class="modal-meta">
+                            <span id="modalCompany">Company Name</span>
+                            <span class="separator">•</span>
+                            <span id="modalLocation">Location</span>
+                        </div>
+                    </div>
+                    <button class="btn-save-modal" id="saveModalBtn">
+                        <ion-icon name="bookmark-outline" class="save-icon"></ion-icon>
+                        <ion-icon name="bookmark" class="saved-icon"></ion-icon>
+                    </button>
+                </div>
+                
+                <!-- Job Details -->
+                <div class="modal-details">
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <ion-icon name="briefcase-outline"></ion-icon>
+                            <div>
+                                <span class="detail-label">Job Type</span>
+                                <span class="detail-value" id="modalType">Full-time</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <ion-icon name="cash-outline"></ion-icon>
+                            <div>
+                                <span class="detail-label">Salary</span>
+                                <span class="detail-value" id="modalSalary">$80,000 - $120,000</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <ion-icon name="time-outline"></ion-icon>
+                            <div>
+                                <span class="detail-label">Posted</span>
+                                <span class="detail-value" id="modalPosted">2 days ago</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tags -->
+                    <div class="modal-tags" id="modalTags">
+                        <!-- Tags will be rendered here -->
+                    </div>
+                    
+                    <!-- Description -->
+                    <div class="modal-section">
+                        <h3>Job Description</h3>
+                        <p id="modalDescription"></p>
+                    </div>
+                    
+                    <!-- Requirements -->
+                    <div class="modal-section">
+                        <h3>Requirements</h3>
+                        <ul id="modalRequirements"></ul>
+                    </div>
+                    
+                    <!-- Apply Button -->
+                    <button class="btn-apply">
+                        <span>Apply Now</span>
+                        <ion-icon name="send"></ion-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon" id="toastIcon">
+            <ion-icon name="checkmark-circle"></ion-icon>
+        </div>
+        <p class="toast-message" id="toastMessage">Success!</p>
+    </div>
+    
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <ion-icon name="arrow-up"></ion-icon>
+    </button>
+    
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    
+</body>
+</html>

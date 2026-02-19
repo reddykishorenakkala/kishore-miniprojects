@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Momentum - Beautiful Habit Tracker</title>
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- D3.js for Calendar Heatmap -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    
+    <!-- Chart.js for Stats -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts - Unique Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Main Container -->
+    <div class="app-container">
+        
+        <!-- Hero Header -->
+        <header class="hero-header">
+            <div class="header-content">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <i data-lucide="trending-up"></i>
+                    </div>
+                    <div class="brand-text">
+                        <h1 class="brand-title">Momentum</h1>
+                        <p class="brand-tagline">Build better habits, one day at a time</p>
+                    </div>
+                </div>
+                
+                <div class="header-actions">
+                    <button class="header-btn" id="statsBtn" title="View Statistics">
+                        <i data-lucide="bar-chart-2"></i>
+                    </button>
+                    <button class="header-btn" id="settingsBtn" title="Settings">
+                        <i data-lucide="settings"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Current Streak Banner -->
+            <div class="streak-banner">
+                <div class="streak-item">
+                    <i data-lucide="flame"></i>
+                    <div class="streak-info">
+                        <span class="streak-value" id="currentStreak">0</span>
+                        <span class="streak-label">Day Streak</span>
+                    </div>
+                </div>
+                <div class="streak-divider"></div>
+                <div class="streak-item">
+                    <i data-lucide="target"></i>
+                    <div class="streak-info">
+                        <span class="streak-value" id="completionRate">0%</span>
+                        <span class="streak-label">This Week</span>
+                    </div>
+                </div>
+                <div class="streak-divider"></div>
+                <div class="streak-item">
+                    <i data-lucide="award"></i>
+                    <div class="streak-info">
+                        <span class="streak-value" id="totalCompleted">0</span>
+                        <span class="streak-label">Total Days</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Add Habit Section -->
+            <section class="add-habit-section">
+                <div class="section-header">
+                    <h2 class="section-title">Your Habits</h2>
+                    <p class="section-subtitle">Track your daily progress</p>
+                </div>
+                
+                <form class="add-habit-form" id="addHabitForm">
+                    <div class="form-group">
+                        <input 
+                            type="text" 
+                            id="habitInput" 
+                            class="habit-input" 
+                            placeholder="Enter a new habit..." 
+                            maxlength="50"
+                            required
+                        >
+                        <div class="color-picker">
+                            <input type="color" id="habitColor" value="#FF6B6B" class="color-input">
+                            <label for="habitColor" class="color-label">
+                                <div class="color-preview" id="colorPreview"></div>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn-add">
+                            <i data-lucide="plus"></i>
+                            Add Habit
+                        </button>
+                    </div>
+                </form>
+            </section>
+            
+            <!-- Habits List -->
+            <section class="habits-section">
+                <div class="habits-grid" id="habitsGrid">
+                    <!-- Habits will be dynamically inserted here -->
+                </div>
+                
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">
+                        <i data-lucide="sparkles"></i>
+                    </div>
+                    <h3>Start Your Journey</h3>
+                    <p>Add your first habit to begin tracking your progress and building momentum!</p>
+                </div>
+            </section>
+            
+            <!-- Calendar Heatmap Section -->
+            <section class="heatmap-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Your Year in Review</h2>
+                        <p class="section-subtitle">Consistency is key</p>
+                    </div>
+                    <div class="heatmap-controls">
+                        <button class="year-btn active" data-year="2024">2024</button>
+                        <button class="year-btn" data-year="2023">2023</button>
+                    </div>
+                </div>
+                
+                <div class="heatmap-container">
+                    <div id="calendarHeatmap"></div>
+                    
+                    <div class="heatmap-legend">
+                        <span class="legend-label">Less</span>
+                        <div class="legend-scale">
+                            <div class="legend-box level-0"></div>
+                            <div class="legend-box level-1"></div>
+                            <div class="legend-box level-2"></div>
+                            <div class="legend-box level-3"></div>
+                            <div class="legend-box level-4"></div>
+                        </div>
+                        <span class="legend-label">More</span>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Statistics Section -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    
+                    <!-- Weekly Progress Chart -->
+                    <div class="stat-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Weekly Progress</h3>
+                            <select class="habit-selector" id="weeklyHabitSelect">
+                                <option value="all">All Habits</option>
+                            </select>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="weeklyChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Best Streaks -->
+                    <div class="stat-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Best Streaks</h3>
+                            <i data-lucide="trophy"></i>
+                        </div>
+                        <div class="streaks-list" id="bestStreaksList">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                    
+                    <!-- Monthly Overview -->
+                    <div class="stat-card wide">
+                        <div class="card-header">
+                            <h3 class="card-title">Monthly Overview</h3>
+                            <div class="month-selector">
+                                <button class="month-btn" id="prevMonth">
+                                    <i data-lucide="chevron-left"></i>
+                                </button>
+                                <span id="currentMonth">February 2024</span>
+                                <button class="month-btn" id="nextMonth">
+                                    <i data-lucide="chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="monthlyChart"></canvas>
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+            
+            <!-- Achievements Section -->
+            <section class="achievements-section">
+                <div class="section-header">
+                    <h2 class="section-title">Achievements</h2>
+                    <p class="section-subtitle">Milestones unlocked</p>
+                </div>
+                
+                <div class="achievements-grid" id="achievementsGrid">
+                    <!-- Achievements will be populated dynamically -->
+                </div>
+            </section>
+            
+        </main>
+        
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Built with ❤️ for building better habits</p>
+            <p class="footer-quote">"We are what we repeatedly do. Excellence, then, is not an act, but a habit." - Aristotle</p>
+        </footer>
+        
+    </div>
+    
+    <!-- Modal: Habit Details -->
+    <div class="modal" id="habitModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalHabitName">Habit Details</h3>
+                <button class="modal-close" id="modalClose">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="habit-calendar" id="habitCalendar">
+                    <!-- Mini calendar for individual habit -->
+                </div>
+                <div class="habit-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Current Streak</span>
+                        <span class="stat-value" id="modalStreak">0 days</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Best Streak</span>
+                        <span class="stat-value" id="modalBestStreak">0 days</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Days</span>
+                        <span class="stat-value" id="modalTotal">0 days</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Success Rate</span>
+                        <span class="stat-value" id="modalRate">0%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="deleteHabitBtn">
+                    <i data-lucide="trash-2"></i>
+                    Delete Habit
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon" id="toastIcon">
+            <i data-lucide="check-circle"></i>
+        </div>
+        <div class="toast-content">
+            <p class="toast-message" id="toastMessage">Success!</p>
+        </div>
+    </div>
+    
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    
+</body>
+</html>

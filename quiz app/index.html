@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="startScreen" class="screen active">
+            <div class="logo">
+                <span class="logo-icon">🧠</span>
+                <h1>Ultimate Quiz</h1>
+            </div>
+            <p class="subtitle">Test your knowledge across multiple categories!</p>
+            
+            <div class="settings">
+                <div class="setting-group">
+                    <label for="category">Choose Category:</label>
+                    <select id="category">
+                        <option value="general">General Knowledge</option>
+                        <option value="science">Science</option>
+                        <option value="history">History</option>
+                        <option value="geography">Geography</option>
+                        <option value="tech">Technology</option>
+                    </select>
+                </div>
+                
+                <div class="setting-group">
+                    <label for="difficulty">Difficulty:</label>
+                    <select id="difficulty">
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+                
+                <div class="setting-group">
+                    <label for="numQuestions">Number of Questions:</label>
+                    <select id="numQuestions">
+                        <option value="5">5 Questions</option>
+                        <option value="10" selected>10 Questions</option>
+                        <option value="15">15 Questions</option>
+                        <option value="20">20 Questions</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" id="startBtn">Start Quiz</button>
+            <button class="btn btn-secondary" id="leaderboardBtn">View Leaderboard</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="screen">
+            <div class="quiz-header">
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <div class="quiz-info">
+                    <span id="questionNumber">Question 1 of 10</span>
+                    <span id="timer">⏱️ 30s</span>
+                    <span id="score">Score: 0</span>
+                </div>
+            </div>
+            
+            <div class="quiz-content">
+                <h2 id="question">Question text will appear here</h2>
+                <div id="answers" class="answers"></div>
+                
+                <div class="quiz-controls">
+                    <button class="btn btn-small" id="skipBtn">Skip Question</button>
+                    <button class="btn btn-small" id="hintBtn">💡 Use Hint (3)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="screen">
+            <div class="results-content">
+                <div class="trophy-icon" id="trophyIcon">🏆</div>
+                <h2>Quiz Complete!</h2>
+                <div class="final-score">
+                    <span id="finalScore">0</span>
+                    <span class="score-label">/ <span id="totalQuestions">10</span></span>
+                </div>
+                <div class="percentage" id="percentage">0%</div>
+                <p class="performance-message" id="performanceMessage">Great job!</p>
+                
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-icon">✅</span>
+                        <span class="stat-value" id="correctAnswers">0</span>
+                        <span class="stat-label">Correct</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">❌</span>
+                        <span class="stat-value" id="wrongAnswers">0</span>
+                        <span class="stat-label">Wrong</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">⏭️</span>
+                        <span class="stat-value" id="skippedAnswers">0</span>
+                        <span class="stat-label">Skipped</span>
+                    </div>
+                </div>
+                
+                <div class="name-input">
+                    <input type="text" id="playerName" placeholder="Enter your name for leaderboard" maxlength="20">
+                    <button class="btn btn-small" id="saveScoreBtn">Save Score</button>
+                </div>
+                
+                <div class="results-buttons">
+                    <button class="btn btn-primary" id="playAgainBtn">Play Again</button>
+                    <button class="btn btn-secondary" id="viewLeaderboardBtn">View Leaderboard</button>
+                    <button class="btn btn-secondary" id="reviewAnswersBtn">Review Answers</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard Screen -->
+        <div id="leaderboardScreen" class="screen">
+            <h2>🏆 Leaderboard</h2>
+            <div class="leaderboard-filters">
+                <button class="filter-btn active" data-filter="all">All Time</button>
+                <button class="filter-btn" data-filter="today">Today</button>
+                <button class="filter-btn" data-filter="week">This Week</button>
+            </div>
+            <div id="leaderboardList" class="leaderboard-list"></div>
+            <button class="btn btn-secondary" id="backFromLeaderboardBtn">Back to Menu</button>
+        </div>
+
+        <!-- Review Screen -->
+        <div id="reviewScreen" class="screen">
+            <h2>Review Your Answers</h2>
+            <div id="reviewContent" class="review-content"></div>
+            <button class="btn btn-secondary" id="backFromReviewBtn">Back to Results</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop All Products | ModernShop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">ModernShop</a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="products.html" class="nav-link" style="color: var(--primary-color)">Shop</a>
+                <a href="#" class="nav-link">About</a>
+                <a href="#" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-icons">
+                <button id="theme-toggle" class="btn-outline" style="padding: 0.5rem; border: none;">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="login.html" class="nav-link"><i class="fas fa-user"></i></a>
+                <div class="cart-icon" onclick="window.location.href='cart.html'">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container products-page">
+        <!-- Sidebar Filter -->
+        <aside class="filters">
+            <div class="filter-group">
+                <h3>Search</h3>
+                <input type="text" id="search-input" class="form-input" placeholder="Search products...">
+            </div>
+
+            <div class="filter-group">
+                <h3>Category</h3>
+                <ul class="category-list">
+                    <li><input type="radio" name="category" value="all" id="cat-all" checked> <label
+                            for="cat-all">All</label></li>
+                    <li><input type="radio" name="category" value="Electronics" id="cat-elec"> <label
+                            for="cat-elec">Electronics</label></li>
+                    <li><input type="radio" name="category" value="Wearables" id="cat-wear"> <label
+                            for="cat-wear">Wearables</label></li>
+                    <li><input type="radio" name="category" value="Furniture" id="cat-furn"> <label
+                            for="cat-furn">Furniture</label></li>
+                    <li><input type="radio" name="category" value="Cameras" id="cat-cam"> <label
+                            for="cat-cam">Cameras</label></li>
+                    <li><input type="radio" name="category" value="Accessories" id="cat-acc"> <label
+                            for="cat-acc">Accessories</label></li>
+                    <li><input type="radio" name="category" value="Home" id="cat-home"> <label
+                            for="cat-home">Home</label></li>
+                </ul>
+            </div>
+
+            <div class="filter-group">
+                <h3>Price Range</h3>
+                <input type="range" id="price-range" min="0" max="1000" value="1000" class="form-range">
+                <div class="price-labels">
+                    <span>$0</span>
+                    <span id="price-value">$1000</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <section class="products-content">
+            <div class="products-header">
+                <h2 id="results-count">Showing all products</h2>
+                <div class="sort-wrapper">
+                    <label for="sort">Sort by:</label>
+                    <select id="sort-select" class="form-input" style="width: auto; padding: 0.5rem;">
+                        <option value="default">Default</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Top Rated</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="product-grid" id="products-grid">
+                <!-- Products injected by JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ModernShop</h3>
+                    <p class="text-light">Premium products for your modern lifestyle. Quality guaranteed.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="products.html">All Products</a></li>
+                        <li><a href="#">Electronics</a></li>
+                        <li><a href="#">Fashion</a></li>
+                        <li><a href="#">Home & Living</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <ul class="social-links">
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ModernShop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Editor Pro - Beautiful & Powerful</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fab fa-markdown"></i>
+                <span>Markdown Editor Pro</span>
+            </div>
+            <div class="document-title">
+                <input type="text" id="documentTitle" placeholder="Untitled Document" value="My Document">
+                <span class="edit-icon"><i class="fas fa-pencil"></i></span>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <button class="header-btn" id="newDocBtn" title="New Document">
+                <i class="fas fa-file-plus"></i>
+            </button>
+            <button class="header-btn" id="openFileBtn" title="Open File">
+                <i class="fas fa-folder-open"></i>
+            </button>
+            <button class="header-btn" id="saveBtn" title="Save as Markdown">
+                <i class="fas fa-save"></i>
+            </button>
+            <button class="header-btn" id="exportHtmlBtn" title="Export as HTML">
+                <i class="fas fa-file-code"></i>
+            </button>
+            <button class="header-btn" id="exportPdfBtn" title="Export as PDF">
+                <i class="fas fa-file-pdf"></i>
+            </button>
+            <button class="header-btn" id="printBtn" title="Print">
+                <i class="fas fa-print"></i>
+            </button>
+            <div class="divider"></div>
+            <button class="header-btn" id="themeToggle" title="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="header-btn" id="fullscreenBtn" title="Toggle Fullscreen">
+                <i class="fas fa-expand"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+        <div class="toolbar-section">
+            <span class="section-label">Format</span>
+            <button class="tool-btn" data-action="bold" title="Bold (Ctrl+B)">
+                <i class="fas fa-bold"></i>
+            </button>
+            <button class="tool-btn" data-action="italic" title="Italic (Ctrl+I)">
+                <i class="fas fa-italic"></i>
+            </button>
+            <button class="tool-btn" data-action="strikethrough" title="Strikethrough">
+                <i class="fas fa-strikethrough"></i>
+            </button>
+            <button class="tool-btn" data-action="code" title="Inline Code">
+                <i class="fas fa-code"></i>
+            </button>
+        </div>
+
+        <div class="toolbar-section">
+            <span class="section-label">Headers</span>
+            <button class="tool-btn" data-action="h1" title="Heading 1">
+                <i class="fas fa-heading"></i><sub>1</sub>
+            </button>
+            <button class="tool-btn" data-action="h2" title="Heading 2">
+                <i class="fas fa-heading"></i><sub>2</sub>
+            </button>
+            <button class="tool-btn" data-action="h3" title="Heading 3">
+                <i class="fas fa-heading"></i><sub>3</sub>
+            </button>
+        </div>
+
+        <div class="toolbar-section">
+            <span class="section-label">Lists</span>
+            <button class="tool-btn" data-action="ul" title="Unordered List">
+                <i class="fas fa-list-ul"></i>
+            </button>
+            <button class="tool-btn" data-action="ol" title="Ordered List">
+                <i class="fas fa-list-ol"></i>
+            </button>
+            <button class="tool-btn" data-action="checklist" title="Checklist">
+                <i class="fas fa-tasks"></i>
+            </button>
+        </div>
+
+        <div class="toolbar-section">
+            <span class="section-label">Insert</span>
+            <button class="tool-btn" data-action="link" title="Link (Ctrl+K)">
+                <i class="fas fa-link"></i>
+            </button>
+            <button class="tool-btn" data-action="image" title="Image">
+                <i class="fas fa-image"></i>
+            </button>
+            <button class="tool-btn" data-action="table" title="Table">
+                <i class="fas fa-table"></i>
+            </button>
+            <button class="tool-btn" data-action="codeblock" title="Code Block">
+                <i class="fas fa-file-code"></i>
+            </button>
+            <button class="tool-btn" data-action="quote" title="Quote">
+                <i class="fas fa-quote-right"></i>
+            </button>
+        </div>
+
+        <div class="toolbar-section">
+            <span class="section-label">View</span>
+            <button class="tool-btn" id="splitViewBtn" title="Split View" data-active="true">
+                <i class="fas fa-columns"></i>
+            </button>
+            <button class="tool-btn" id="editorViewBtn" title="Editor Only">
+                <i class="fas fa-pencil"></i>
+            </button>
+            <button class="tool-btn" id="previewViewBtn" title="Preview Only">
+                <i class="fas fa-eye"></i>
+            </button>
+        </div>
+
+        <div class="toolbar-section">
+            <span class="section-label">Tools</span>
+            <button class="tool-btn" data-action="undo" title="Undo (Ctrl+Z)">
+                <i class="fas fa-undo"></i>
+            </button>
+            <button class="tool-btn" data-action="redo" title="Redo (Ctrl+Y)">
+                <i class="fas fa-redo"></i>
+            </button>
+            <button class="tool-btn" id="findReplaceBtn" title="Find & Replace (Ctrl+F)">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Find & Replace Panel -->
+    <div class="find-replace-panel" id="findReplacePanel">
+        <div class="find-section">
+            <input type="text" id="findInput" placeholder="Find...">
+            <button class="panel-btn" id="findPrevBtn"><i class="fas fa-chevron-up"></i></button>
+            <button class="panel-btn" id="findNextBtn"><i class="fas fa-chevron-down"></i></button>
+        </div>
+        <div class="replace-section">
+            <input type="text" id="replaceInput" placeholder="Replace...">
+            <button class="panel-btn" id="replaceBtn">Replace</button>
+            <button class="panel-btn" id="replaceAllBtn">Replace All</button>
+        </div>
+        <button class="close-panel" id="closeFindPanel"><i class="fas fa-times"></i></button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-file-alt"></i> Documents</h3>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+            
+            <div class="sidebar-content">
+                <div class="recent-documents">
+                    <h4>Recent</h4>
+                    <div class="document-list" id="recentDocsList">
+                        <div class="doc-item active">
+                            <i class="fas fa-file-alt"></i>
+                            <span>My Document</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="templates-section">
+                    <h4>Templates</h4>
+                    <div class="template-list">
+                        <button class="template-item" data-template="readme">
+                            <i class="fas fa-file-code"></i>
+                            <span>README.md</span>
+                        </button>
+                        <button class="template-item" data-template="blog">
+                            <i class="fas fa-blog"></i>
+                            <span>Blog Post</span>
+                        </button>
+                        <button class="template-item" data-template="documentation">
+                            <i class="fas fa-book"></i>
+                            <span>Documentation</span>
+                        </button>
+                        <button class="template-item" data-template="todo">
+                            <i class="fas fa-tasks"></i>
+                            <span>To-Do List</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="markdown-guide">
+                    <h4>Quick Guide</h4>
+                    <div class="guide-content">
+                        <div class="guide-item">
+                            <code># Heading 1</code>
+                        </div>
+                        <div class="guide-item">
+                            <code>**Bold**</code>
+                        </div>
+                        <div class="guide-item">
+                            <code>*Italic*</code>
+                        </div>
+                        <div class="guide-item">
+                            <code>[Link](url)</code>
+                        </div>
+                        <div class="guide-item">
+                            <code>![Image](url)</code>
+                        </div>
+                        <div class="guide-item">
+                            <code>`code`</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Editor & Preview Container -->
+        <div class="editor-container" id="editorContainer">
+            <div class="editor-wrapper" id="editorWrapper">
+                <div class="editor-header">
+                    <span class="header-title"><i class="fas fa-pencil"></i> Editor</span>
+                    <div class="editor-stats">
+                        <span id="wordCount">0 words</span>
+                        <span>•</span>
+                        <span id="charCount">0 characters</span>
+                        <span>•</span>
+                        <span id="lineCount">0 lines</span>
+                    </div>
+                </div>
+                <textarea id="markdownEditor" placeholder="Start writing your markdown here...
+
+# Welcome to Markdown Editor Pro
+
+Start typing to see the live preview...
+
+## Features
+- Live preview
+- Syntax highlighting
+- Export to HTML/PDF
+- Dark/Light themes
+- And much more!"></textarea>
+            </div>
+
+            <div class="resize-handle" id="resizeHandle"></div>
+
+            <div class="preview-wrapper" id="previewWrapper">
+                <div class="preview-header">
+                    <span class="header-title"><i class="fas fa-eye"></i> Preview</span>
+                    <div class="preview-controls">
+                        <button class="control-btn" id="syncScrollBtn" title="Sync Scroll" data-active="true">
+                            <i class="fas fa-arrows-alt-v"></i>
+                        </button>
+                        <button class="control-btn" id="copyHtmlBtn" title="Copy HTML">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="preview" class="preview-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+        <div class="status-left">
+            <span class="status-item" id="editorMode">
+                <i class="fas fa-keyboard"></i> Insert Mode
+            </span>
+            <span class="status-item" id="cursorPosition">
+                Ln 1, Col 1
+            </span>
+        </div>
+        <div class="status-right">
+            <span class="status-item" id="lastSaved">
+                <i class="fas fa-clock"></i> Never saved
+            </span>
+            <span class="status-item" id="fileSize">
+                0 B
+            </span>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Link Modal -->
+    <div class="modal" id="linkModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Insert Link</h3>
+                <button class="modal-close" data-modal="linkModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Link Text</label>
+                    <input type="text" id="linkText" placeholder="Enter link text">
+                </div>
+                <div class="form-group">
+                    <label>URL</label>
+                    <input type="url" id="linkUrl" placeholder="https://example.com">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-modal="linkModal">Cancel</button>
+                <button class="btn btn-primary" id="insertLinkBtn">Insert Link</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Insert Image</h3>
+                <button class="modal-close" data-modal="imageModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Alt Text</label>
+                    <input type="text" id="imageAlt" placeholder="Image description">
+                </div>
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="url" id="imageUrl" placeholder="https://example.com/image.jpg">
+                </div>
+                <div class="form-group">
+                    <label>Or Upload Image</label>
+                    <input type="file" id="imageUpload" accept="image/*">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-modal="imageModal">Cancel</button>
+                <button class="btn btn-primary" id="insertImageBtn">Insert Image</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Modal -->
+    <div class="modal" id="tableModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Insert Table</h3>
+                <button class="modal-close" data-modal="tableModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Rows</label>
+                    <input type="number" id="tableRows" value="3" min="1" max="20">
+                </div>
+                <div class="form-group">
+                    <label>Columns</label>
+                    <input type="number" id="tableCols" value="3" min="1" max="10">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-modal="tableModal">Cancel</button>
+                <button class="btn btn-primary" id="insertTableBtn">Insert Table</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Action completed!</span>
+    </div>
+
+    <!-- Hidden File Input -->
+    <input type="file" id="fileInput" accept=".md,.txt,.markdown" style="display: none;">
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

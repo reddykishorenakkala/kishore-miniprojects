@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro — Focus Timer</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Background ambient animation -->
+  <div class="bg-ambient"></div>
+
+  <!-- Main Container -->
+  <div class="app-container">
+
+    <!-- Header with Logo and Settings -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🍅</span>
+        <span class="logo-text">Pomodoro</span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="toggleStats()" title="Statistics">
+          📊
+        </button>
+        <button class="icon-btn" onclick="toggleSettings()" title="Settings">
+          ⚙️
+        </button>
+      </div>
+    </header>
+
+    <!-- Timer Mode Tabs -->
+    <div class="timer-tabs">
+      <button class="tab-btn active" data-mode="pomodoro" onclick="switchMode('pomodoro')">
+        <span class="tab-icon">🍅</span>
+        <span class="tab-label">Focus</span>
+      </button>
+      <button class="tab-btn" data-mode="shortBreak" onclick="switchMode('shortBreak')">
+        <span class="tab-icon">☕</span>
+        <span class="tab-label">Short Break</span>
+      </button>
+      <button class="tab-btn" data-mode="longBreak" onclick="switchMode('longBreak')">
+        <span class="tab-icon">🌴</span>
+        <span class="tab-label">Long Break</span>
+      </button>
+    </div>
+
+    <!-- Main Timer Display -->
+    <div class="timer-display">
+      <svg class="progress-ring" viewBox="0 0 200 200">
+        <circle class="progress-ring-bg" cx="100" cy="100" r="85"/>
+        <circle class="progress-ring-circle" id="progressCircle" cx="100" cy="100" r="85"/>
+      </svg>
+      <div class="timer-content">
+        <div class="timer-time" id="timerDisplay">25:00</div>
+        <div class="timer-label" id="timerLabel">Focus Time</div>
+        <div class="session-counter" id="sessionCounter">Session 1 of 4</div>
+      </div>
+    </div>
+
+    <!-- Control Buttons -->
+    <div class="controls">
+      <button class="control-btn btn-primary" id="startBtn" onclick="toggleTimer()">
+        <span class="btn-icon" id="btnIcon">▶</span>
+        <span class="btn-text" id="btnText">Start</span>
+      </button>
+      <button class="control-btn btn-secondary" onclick="resetTimer()">
+        <span class="btn-icon">↻</span>
+        <span class="btn-text">Reset</span>
+      </button>
+      <button class="control-btn btn-secondary" onclick="skipSession()">
+        <span class="btn-icon">⏭</span>
+        <span class="btn-text">Skip</span>
+      </button>
+    </div>
+
+    <!-- Task Input -->
+    <div class="task-section">
+      <div class="task-header">
+        <h3 class="task-title">What are you working on?</h3>
+        <button class="task-toggle" onclick="toggleTaskList()">
+          <span id="taskToggleIcon">▼</span>
+        </button>
+      </div>
+      <div class="task-input-wrap">
+        <input 
+          type="text" 
+          id="taskInput" 
+          class="task-input" 
+          placeholder="e.g., Write report, Study math..."
+          onkeypress="handleTaskEnter(event)"
+        >
+        <button class="task-add-btn" onclick="addTask()">+</button>
+      </div>
+      
+      <!-- Task List -->
+      <div class="task-list" id="taskList">
+        <div class="empty-tasks" id="emptyTasks">
+          <span class="empty-icon">📝</span>
+          <p>No tasks yet. Add one to get started!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sound Controls -->
+    <div class="sound-controls">
+      <div class="sound-item">
+        <label class="sound-label">
+          <span class="sound-icon">🔔</span>
+          <span>Alarm Sound</span>
+        </label>
+        <label class="toggle-switch">
+          <input type="checkbox" id="alarmToggle" checked onchange="toggleAlarm()">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="sound-item">
+        <label class="sound-label">
+          <span class="sound-icon">🎵</span>
+          <span>Tick Sound</span>
+        </label>
+        <label class="toggle-switch">
+          <input type="checkbox" id="tickToggle" onchange="toggleTick()">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="sound-item">
+        <label class="sound-label">
+          <span class="sound-icon">🌊</span>
+          <span>White Noise</span>
+        </label>
+        <label class="toggle-switch">
+          <input type="checkbox" id="noiseToggle" onchange="toggleNoise()">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal" id="settingsModal">
+    <div class="modal-overlay" onclick="toggleSettings()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">⚙️ Settings</h2>
+        <button class="modal-close" onclick="toggleSettings()">✕</button>
+      </div>
+      <div class="modal-body">
+        
+        <!-- Timer Durations -->
+        <div class="settings-section">
+          <h3 class="settings-heading">Timer Duration (minutes)</h3>
+          
+          <div class="setting-row">
+            <label class="setting-label">
+              <span class="setting-icon">🍅</span>
+              Focus Time
+            </label>
+            <div class="number-input">
+              <button class="num-btn" onclick="adjustSetting('pomodoro', -1)">−</button>
+              <input type="number" id="pomodoroDuration" value="25" min="1" max="60" onchange="updateSettings()">
+              <button class="num-btn" onclick="adjustSetting('pomodoro', 1)">+</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <label class="setting-label">
+              <span class="setting-icon">☕</span>
+              Short Break
+            </label>
+            <div class="number-input">
+              <button class="num-btn" onclick="adjustSetting('shortBreak', -1)">−</button>
+              <input type="number" id="shortBreakDuration" value="5" min="1" max="30" onchange="updateSettings()">
+              <button class="num-btn" onclick="adjustSetting('shortBreak', 1)">+</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <label class="setting-label">
+              <span class="setting-icon">🌴</span>
+              Long Break
+            </label>
+            <div class="number-input">
+              <button class="num-btn" onclick="adjustSetting('longBreak', -1)">−</button>
+              <input type="number" id="longBreakDuration" value="15" min="1" max="60" onchange="updateSettings()">
+              <button class="num-btn" onclick="adjustSetting('longBreak', 1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Auto-start Options -->
+        <div class="settings-section">
+          <h3 class="settings-heading">Auto-start Options</h3>
+          
+          <div class="setting-row">
+            <label class="setting-label">Auto-start Breaks</label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="autoStartBreaks" onchange="updateSettings()">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <label class="setting-label">Auto-start Pomodoros</label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="autoStartPomodoros" onchange="updateSettings()">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Long Break Interval -->
+        <div class="settings-section">
+          <h3 class="settings-heading">Long Break Interval</h3>
+          
+          <div class="setting-row">
+            <label class="setting-label">Every</label>
+            <div class="number-input">
+              <button class="num-btn" onclick="adjustSetting('longBreakInterval', -1)">−</button>
+              <input type="number" id="longBreakInterval" value="4" min="2" max="10" onchange="updateSettings()">
+              <button class="num-btn" onclick="adjustSetting('longBreakInterval', 1)">+</button>
+            </div>
+            <span class="setting-label">pomodoros</span>
+          </div>
+        </div>
+
+        <!-- Theme Selection -->
+        <div class="settings-section">
+          <h3 class="settings-heading">Theme</h3>
+          <div class="theme-grid">
+            <button class="theme-btn active" data-theme="zen" onclick="setTheme('zen')">
+              <span class="theme-color" style="background: linear-gradient(135deg, #667eea, #764ba2)"></span>
+              <span class="theme-name">Zen</span>
+            </button>
+            <button class="theme-btn" data-theme="forest" onclick="setTheme('forest')">
+              <span class="theme-color" style="background: linear-gradient(135deg, #56ab2f, #a8e063)"></span>
+              <span class="theme-name">Forest</span>
+            </button>
+            <button class="theme-btn" data-theme="ocean" onclick="setTheme('ocean')">
+              <span class="theme-color" style="background: linear-gradient(135deg, #2193b0, #6dd5ed)"></span>
+              <span class="theme-name">Ocean</span>
+            </button>
+            <button class="theme-btn" data-theme="sunset" onclick="setTheme('sunset')">
+              <span class="theme-color" style="background: linear-gradient(135deg, #ff6b6b, #feca57)"></span>
+              <span class="theme-name">Sunset</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="settings-section">
+          <h3 class="settings-heading">Notifications</h3>
+          
+          <div class="setting-row">
+            <label class="setting-label">Browser Notifications</label>
+            <button class="btn-notify" onclick="requestNotificationPermission()">
+              Enable
+            </button>
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" onclick="toggleSettings()">Save & Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Statistics Modal -->
+  <div class="modal" id="statsModal">
+    <div class="modal-overlay" onclick="toggleStats()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">📊 Your Statistics</h2>
+        <button class="modal-close" onclick="toggleStats()">✕</button>
+      </div>
+      <div class="modal-body">
+        
+        <!-- Stats Overview -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">🍅</div>
+            <div class="stat-value" id="totalPomodoros">0</div>
+            <div class="stat-label">Total Focus Sessions</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⏱️</div>
+            <div class="stat-value" id="totalMinutes">0</div>
+            <div class="stat-label">Total Minutes</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-value" id="currentStreak">0</div>
+            <div class="stat-label">Current Streak</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-value" id="bestStreak">0</div>
+            <div class="stat-label">Best Streak</div>
+          </div>
+        </div>
+
+        <!-- Today's Progress -->
+        <div class="stats-today">
+          <h3 class="stats-heading">Today's Progress</h3>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="todayProgress" style="width: 0%"></div>
+          </div>
+          <p class="progress-text">
+            <span id="todayCompleted">0</span> of 8 pomodoros completed
+          </p>
+        </div>
+
+        <!-- Recent History -->
+        <div class="stats-history">
+          <h3 class="stats-heading">Recent Sessions</h3>
+          <div class="history-list" id="historyList">
+            <div class="empty-history">
+              <p>No sessions yet. Start your first pomodoro!</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-clear" onclick="clearStats()">Clear All Statistics</button>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

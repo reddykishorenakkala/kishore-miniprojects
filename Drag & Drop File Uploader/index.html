@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Drop | Drag & Drop File Uploader</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Using a free icon set like Phosphor Icons via CDN for premium feel -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <div class="background-mesh"></div>
+
+    <main class="app-container">
+        <header class="uploader-header">
+            <h1>File Uploader</h1>
+            <p>Upload your files securely and fast.</p>
+        </header>
+
+        <div class="upload-area" id="upload-area">
+            <input type="file" id="file-input" multiple hidden>
+            <div class="icon-container">
+                <i class="ph ph-cloud-arrow-up"></i>
+            </div>
+            <h3>Drag & Drop files here</h3>
+            <p class="limit-text">Orbrowse to upload • Max 5MB per file</p>
+            <button type="button" class="browse-btn" id="browse-btn">Browse Files</button>
+        </div>
+
+        <div class="file-list-container" id="file-list-container" style="display: none;">
+            <h4>Uploading Files</h4>
+            <ul class="file-list" id="file-list">
+                <!-- File items will be injected here -->
+            </ul>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

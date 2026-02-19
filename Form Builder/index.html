@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Builder - Professional Drag & Drop</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="form-builder-container">
+        <!-- Header -->
+        <header class="builder-header">
+            <div class="header-left">
+                <i class="fas fa-layer-group"></i>
+                <h1>Form Builder</h1>
+            </div>
+            <div class="header-center">
+                <button class="tab-btn active" data-tab="build">
+                    <i class="fas fa-pencil-ruler"></i> Build
+                </button>
+                <button class="tab-btn" data-tab="preview">
+                    <i class="fas fa-eye"></i> Preview
+                </button>
+                <button class="tab-btn" data-tab="code">
+                    <i class="fas fa-code"></i> Get Code
+                </button>
+            </div>
+            <div class="header-right">
+                <button class="btn-icon" id="undoBtn" title="Undo">
+                    <i class="fas fa-undo"></i>
+                </button>
+                <button class="btn-icon" id="redoBtn" title="Redo">
+                    <i class="fas fa-redo"></i>
+                </button>
+                <button class="btn-icon" id="settingsBtn" title="Form Settings">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <button class="btn-icon" id="clearBtn" title="Clear Form">
+                    <i class="fas fa-trash"></i>
+                </button>
+                <button class="btn-primary" id="saveFormBtn">
+                    <i class="fas fa-save"></i> Save Form
+                </button>
+                <button class="btn-primary" id="exportBtn">
+                    <i class="fas fa-download"></i> Export
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="builder-content">
+            <!-- Build Tab -->
+            <div class="tab-content active" id="buildTab">
+                <!-- Sidebar - Field Components -->
+                <aside class="components-sidebar">
+                    <div class="sidebar-header">
+                        <h3><i class="fas fa-puzzle-piece"></i> Form Elements</h3>
+                        <input type="text" class="search-components" placeholder="Search fields...">
+                    </div>
+
+                    <!-- Categories -->
+                    <div class="components-categories">
+                        <button class="category-btn active" data-category="all">All</button>
+                        <button class="category-btn" data-category="basic">Basic</button>
+                        <button class="category-btn" data-category="advanced">Advanced</button>
+                        <button class="category-btn" data-category="layout">Layout</button>
+                    </div>
+
+                    <!-- Components List -->
+                    <div class="components-list" id="componentsList">
+                        <!-- Basic Fields -->
+                        <div class="component-category" data-category="basic">
+                            <h4>Basic Fields</h4>
+                            <div class="component-item" draggable="true" data-type="text">
+                                <i class="fas fa-font"></i>
+                                <span>Text Input</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="email">
+                                <i class="fas fa-envelope"></i>
+                                <span>Email</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="password">
+                                <i class="fas fa-lock"></i>
+                                <span>Password</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="number">
+                                <i class="fas fa-hashtag"></i>
+                                <span>Number</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="tel">
+                                <i class="fas fa-phone"></i>
+                                <span>Phone</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="url">
+                                <i class="fas fa-link"></i>
+                                <span>URL</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="textarea">
+                                <i class="fas fa-align-left"></i>
+                                <span>Text Area</span>
+                            </div>
+                        </div>
+
+                        <!-- Advanced Fields -->
+                        <div class="component-category" data-category="advanced">
+                            <h4>Advanced Fields</h4>
+                            <div class="component-item" draggable="true" data-type="select">
+                                <i class="fas fa-list"></i>
+                                <span>Dropdown</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="radio">
+                                <i class="fas fa-dot-circle"></i>
+                                <span>Radio Buttons</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="checkbox">
+                                <i class="fas fa-check-square"></i>
+                                <span>Checkboxes</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="date">
+                                <i class="fas fa-calendar"></i>
+                                <span>Date</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="time">
+                                <i class="fas fa-clock"></i>
+                                <span>Time</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="datetime">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Date & Time</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="file">
+                                <i class="fas fa-file-upload"></i>
+                                <span>File Upload</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="range">
+                                <i class="fas fa-sliders-h"></i>
+                                <span>Range Slider</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="color">
+                                <i class="fas fa-palette"></i>
+                                <span>Color Picker</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="rating">
+                                <i class="fas fa-star"></i>
+                                <span>Rating</span>
+                            </div>
+                        </div>
+
+                        <!-- Layout Elements -->
+                        <div class="component-category" data-category="layout">
+                            <h4>Layout & Content</h4>
+                            <div class="component-item" draggable="true" data-type="heading">
+                                <i class="fas fa-heading"></i>
+                                <span>Heading</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="paragraph">
+                                <i class="fas fa-paragraph"></i>
+                                <span>Paragraph</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="divider">
+                                <i class="fas fa-minus"></i>
+                                <span>Divider</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="spacer">
+                                <i class="fas fa-arrows-alt-v"></i>
+                                <span>Spacer</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="html">
+                                <i class="fas fa-code"></i>
+                                <span>HTML Block</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="button">
+                                <i class="fas fa-hand-pointer"></i>
+                                <span>Button</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Form Canvas -->
+                <div class="form-canvas-wrapper">
+                    <div class="canvas-toolbar">
+                        <div class="toolbar-left">
+                            <span class="field-count">
+                                <i class="fas fa-layer-group"></i>
+                                <span id="fieldCount">0</span> Fields
+                            </span>
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="toolbar-btn" id="desktopView">
+                                <i class="fas fa-desktop"></i>
+                            </button>
+                            <button class="toolbar-btn" id="tabletView">
+                                <i class="fas fa-tablet-alt"></i>
+                            </button>
+                            <button class="toolbar-btn" id="mobileView">
+                                <i class="fas fa-mobile-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-canvas" id="formCanvas">
+                        <div class="empty-state">
+                            <i class="fas fa-mouse-pointer"></i>
+                            <h3>Start Building Your Form</h3>
+                            <p>Drag and drop fields from the left sidebar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Properties Panel -->
+                <aside class="properties-panel" id="propertiesPanel">
+                    <div class="properties-header">
+                        <h3><i class="fas fa-sliders-h"></i> Field Properties</h3>
+                        <button class="close-properties" id="closeProperties">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="properties-content" id="propertiesContent">
+                        <div class="no-selection">
+                            <i class="fas fa-hand-pointer"></i>
+                            <p>Select a field to edit properties</p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Preview Tab -->
+            <div class="tab-content" id="previewTab">
+                <div class="preview-container">
+                    <div class="preview-header">
+                        <h2><i class="fas fa-eye"></i> Form Preview</h2>
+                        <button class="btn-secondary" id="testFormBtn">
+                            <i class="fas fa-play"></i> Test Form
+                        </button>
+                    </div>
+                    <div class="preview-form-wrapper">
+                        <form id="previewForm" class="generated-form">
+                            <!-- Form fields will be rendered here -->
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code Tab -->
+            <div class="tab-content" id="codeTab">
+                <div class="code-container">
+                    <div class="code-header">
+                        <h2><i class="fas fa-code"></i> Generated Code</h2>
+                        <div class="code-actions">
+                            <select id="codeType" class="code-select">
+                                <option value="html">HTML</option>
+                                <option value="react">React JSX</option>
+                                <option value="vue">Vue Template</option>
+                                <option value="json">JSON Schema</option>
+                            </select>
+                            <button class="btn-secondary" id="copyCodeBtn">
+                                <i class="fas fa-copy"></i> Copy Code
+                            </button>
+                            <button class="btn-secondary" id="downloadCodeBtn">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                        </div>
+                    </div>
+                    <div class="code-editor">
+                        <pre><code id="generatedCode" class="language-html"></code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Settings Modal -->
+    <div class="modal" id="formSettingsModal">
+        <div class="modal-content settings-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-cog"></i> Form Settings</h3>
+                <button class="close-modal" id="closeFormSettings">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-group">
+                    <label>Form Title</label>
+                    <input type="text" id="formTitle" placeholder="Enter form title...">
+                </div>
+                <div class="settings-group">
+                    <label>Form Description</label>
+                    <textarea id="formDescription" placeholder="Enter form description..."></textarea>
+                </div>
+                <div class="settings-group">
+                    <label>Form Width</label>
+                    <select id="formWidth">
+                        <option value="narrow">Narrow (600px)</option>
+                        <option value="medium" selected>Medium (800px)</option>
+                        <option value="wide">Wide (1000px)</option>
+                        <option value="full">Full Width</option>
+                    </select>
+                </div>
+                <div class="settings-group">
+                    <label>Theme</label>
+                    <div class="theme-options">
+                        <button class="theme-option active" data-theme="modern">
+                            Modern
+                        </button>
+                        <button class="theme-option" data-theme="minimal">
+                            Minimal
+                        </button>
+                        <button class="theme-option" data-theme="classic">
+                            Classic
+                        </button>
+                    </div>
+                </div>
+                <div class="settings-group">
+                    <label>Primary Color</label>
+                    <input type="color" id="primaryColor" value="#667eea">
+                </div>
+                <div class="settings-row">
+                    <div class="settings-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="showProgressBar">
+                            <span>Show Progress Bar</span>
+                        </label>
+                    </div>
+                    <div class="settings-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="showRequiredIndicator" checked>
+                            <span>Show Required Asterisk</span>
+                        </label>
+                    </div>
+                </div>
+                <button class="btn-primary full-width" id="saveFormSettings">
+                    <i class="fas fa-save"></i> Save Settings
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Save Form Modal -->
+    <div class="modal" id="saveFormModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-save"></i> Save Form</h3>
+                <button class="close-modal" id="closeSaveForm">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-group">
+                    <label>Form Name</label>
+                    <input type="text" id="saveFormName" placeholder="Enter form name...">
+                </div>
+                <div class="saved-forms-list" id="savedFormsList">
+                    <!-- Saved forms will appear here -->
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-secondary" id="cancelSaveForm">Cancel</button>
+                    <button class="btn-primary" id="confirmSaveForm">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-download"></i> Export Form</h3>
+                <button class="close-modal" id="closeExport">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="export-options">
+                    <button class="export-option" data-format="html">
+                        <i class="fas fa-code"></i>
+                        <span>HTML File</span>
+                    </button>
+                    <button class="export-option" data-format="json">
+                        <i class="fas fa-file-code"></i>
+                        <span>JSON Schema</span>
+                    </button>
+                    <button class="export-option" data-format="pdf">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>PDF Document</span>
+                    </button>
+                    <button class="export-option" data-format="image">
+                        <i class="fas fa-image"></i>
+                        <span>PNG Image</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Success!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Board - Project Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <i class="fas fa-tasks"></i>
+            <h1>Kanban Board</h1>
+        </div>
+        <div class="header-right">
+            <button class="btn-icon" id="darkModeToggle" title="Toggle Dark Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="btn-icon" id="clearAllBtn" title="Clear All Tasks">
+                <i class="fas fa-trash-alt"></i>
+            </button>
+            <button class="btn-icon" id="exportBtn" title="Export Board">
+                <i class="fas fa-download"></i>
+            </button>
+            <button class="btn-icon" id="importBtn" title="Import Board">
+                <i class="fas fa-upload"></i>
+            </button>
+            <input type="file" id="importFile" accept=".json" style="display: none;">
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Statistics Panel -->
+        <div class="stats-panel">
+            <div class="stat-card">
+                <i class="fas fa-clipboard-list"></i>
+                <div class="stat-info">
+                    <span class="stat-value" id="todoCount">0</span>
+                    <span class="stat-label">To Do</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-spinner"></i>
+                <div class="stat-info">
+                    <span class="stat-value" id="inProgressCount">0</span>
+                    <span class="stat-label">In Progress</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-check-circle"></i>
+                <div class="stat-info">
+                    <span class="stat-value" id="doneCount">0</span>
+                    <span class="stat-label">Done</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-chart-line"></i>
+                <div class="stat-info">
+                    <span class="stat-value" id="totalCount">0</span>
+                    <span class="stat-label">Total Tasks</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter and Search -->
+        <div class="controls">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search tasks...">
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="high">High Priority</button>
+                <button class="filter-btn" data-filter="medium">Medium Priority</button>
+                <button class="filter-btn" data-filter="low">Low Priority</button>
+            </div>
+        </div>
+
+        <!-- Kanban Columns -->
+        <div class="kanban-board">
+            <!-- To Do Column -->
+            <div class="kanban-column" data-status="todo">
+                <div class="column-header">
+                    <div class="column-title">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h2>To Do</h2>
+                        <span class="task-count" id="todoCountBadge">0</span>
+                    </div>
+                    <button class="add-task-btn" data-column="todo">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="tasks-container" id="todoTasks" data-column="todo">
+                    <!-- Tasks will be added here -->
+                </div>
+            </div>
+
+            <!-- In Progress Column -->
+            <div class="kanban-column" data-status="inprogress">
+                <div class="column-header">
+                    <div class="column-title">
+                        <i class="fas fa-spinner"></i>
+                        <h2>In Progress</h2>
+                        <span class="task-count" id="inProgressCountBadge">0</span>
+                    </div>
+                    <button class="add-task-btn" data-column="inprogress">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="tasks-container" id="inProgressTasks" data-column="inprogress">
+                    <!-- Tasks will be added here -->
+                </div>
+            </div>
+
+            <!-- Done Column -->
+            <div class="kanban-column" data-status="done">
+                <div class="column-header">
+                    <div class="column-title">
+                        <i class="fas fa-check-circle"></i>
+                        <h2>Done</h2>
+                        <span class="task-count" id="doneCountBadge">0</span>
+                    </div>
+                    <button class="add-task-btn" data-column="done">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="tasks-container" id="doneTasks" data-column="done">
+                    <!-- Tasks will be added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Task Modal -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Task</h2>
+                <button class="close-btn" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title *</label>
+                        <input type="text" id="taskTitle" required placeholder="Enter task title...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskDescription">Description</label>
+                        <textarea id="taskDescription" rows="4" placeholder="Enter task description..."></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="taskPriority">Priority</label>
+                            <select id="taskPriority">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskDueDate">Due Date</label>
+                            <input type="date" id="taskDueDate">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskTags">Tags (comma separated)</label>
+                        <input type="text" id="taskTags" placeholder="e.g., design, frontend, urgent">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskAssignee">Assignee</label>
+                        <input type="text" id="taskAssignee" placeholder="Enter assignee name...">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                        <button type="submit" class="btn-primary" id="submitBtn">Add Task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Task added successfully!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

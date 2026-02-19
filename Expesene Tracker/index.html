@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Background blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="app-wrapper">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">Expensio</span>
+      </div>
+      <div class="header-date" id="currentDate"></div>
+    </header>
+
+    <!-- Balance Card -->
+    <section class="balance-section">
+      <div class="balance-card">
+        <div class="balance-label">Total Balance</div>
+        <div class="balance-amount" id="totalBalance">₹0.00</div>
+        <div class="balance-stats">
+          <div class="stat income">
+            <div class="stat-icon">▲</div>
+            <div class="stat-info">
+              <span class="stat-label">Income</span>
+              <span class="stat-value" id="totalIncome">₹0.00</span>
+            </div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat expense">
+            <div class="stat-icon">▼</div>
+            <div class="stat-info">
+              <span class="stat-label">Expenses</span>
+              <span class="stat-value" id="totalExpense">₹0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-grid">
+
+      <!-- Add Transaction -->
+      <section class="form-section card">
+        <h2 class="section-title">Add Transaction</h2>
+
+        <div class="form-group">
+          <label for="txnDesc">Description</label>
+          <input type="text" id="txnDesc" placeholder="e.g. Netflix, Salary, Groceries..." autocomplete="off"/>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="txnAmount">Amount (₹)</label>
+            <input type="number" id="txnAmount" placeholder="0.00" min="0" step="0.01"/>
+          </div>
+          <div class="form-group">
+            <label for="txnCategory">Category</label>
+            <select id="txnCategory">
+              <option value="Food">🍔 Food</option>
+              <option value="Transport">🚗 Transport</option>
+              <option value="Shopping">🛍️ Shopping</option>
+              <option value="Entertainment">🎬 Entertainment</option>
+              <option value="Health">💊 Health</option>
+              <option value="Bills">💡 Bills</option>
+              <option value="Salary">💼 Salary</option>
+              <option value="Other">📦 Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Type</label>
+          <div class="type-toggle">
+            <button class="toggle-btn active" id="btnExpense" onclick="setType('expense')">
+              <span>▼</span> Expense
+            </button>
+            <button class="toggle-btn" id="btnIncome" onclick="setType('income')">
+              <span>▲</span> Income
+            </button>
+          </div>
+        </div>
+
+        <button class="add-btn" onclick="addTransaction()">
+          <span class="btn-plus">+</span> Add Transaction
+        </button>
+
+        <!-- Toast -->
+        <div class="toast" id="toast"></div>
+      </section>
+
+      <!-- Right Column -->
+      <div class="right-col">
+
+        <!-- Chart -->
+        <section class="chart-section card">
+          <h2 class="section-title">Spending Overview</h2>
+          <div class="chart-container">
+            <canvas id="spendingChart" width="280" height="280"></canvas>
+            <div class="chart-center" id="chartCenter">
+              <span class="chart-center-label">Total</span>
+              <span class="chart-center-value" id="chartCenterValue">₹0</span>
+            </div>
+          </div>
+          <div class="chart-legend" id="chartLegend"></div>
+        </section>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="filterTransactions('all', this)">All</button>
+          <button class="filter-btn" onclick="filterTransactions('income', this)">Income</button>
+          <button class="filter-btn" onclick="filterTransactions('expense', this)">Expense</button>
+          <button class="clear-btn" onclick="clearAll()">Clear All</button>
+        </div>
+
+        <!-- Transaction List -->
+        <section class="list-section card">
+          <h2 class="section-title">Transactions <span class="txn-count" id="txnCount">0</span></h2>
+          <div class="transaction-list" id="transactionList">
+            <div class="empty-state" id="emptyState">
+              <div class="empty-icon">◈</div>
+              <p>No transactions yet.<br/>Add one above!</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat UI Simulator - Professional Messaging</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="chat-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Sidebar Header -->
+            <div class="sidebar-header">
+                <div class="user-profile">
+                    <div class="avatar-large" id="currentUserAvatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <h3 id="currentUserName">You</h3>
+                        <span class="user-status online">Online</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" id="newChatBtn" title="New Chat">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="icon-btn" id="settingsBtn" title="Settings">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchChats" placeholder="Search conversations...">
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">
+                    <i class="fas fa-comment-dots"></i> All
+                </button>
+                <button class="filter-tab" data-filter="unread">
+                    <i class="fas fa-envelope"></i> Unread
+                </button>
+                <button class="filter-tab" data-filter="groups">
+                    <i class="fas fa-users"></i> Groups
+                </button>
+            </div>
+
+            <!-- Conversations List -->
+            <div class="conversations-list" id="conversationsList">
+                <!-- Conversations will be dynamically added here -->
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <!-- Welcome Screen (shown when no chat is selected) -->
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-content">
+                    <i class="fas fa-comments"></i>
+                    <h2>Welcome to Chat UI Simulator</h2>
+                    <p>Select a conversation to start messaging</p>
+                    <button class="btn-primary" id="startNewChat">
+                        <i class="fas fa-plus-circle"></i> Start New Chat
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Window -->
+            <div class="chat-window hidden" id="chatWindow">
+                <!-- Chat Header -->
+                <div class="chat-header">
+                    <div class="chat-header-left">
+                        <div class="avatar" id="chatAvatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="chat-header-info">
+                            <h3 id="chatName">Chat Name</h3>
+                            <span class="typing-indicator hidden" id="typingIndicator">
+                                <span class="typing-dot"></span>
+                                <span class="typing-dot"></span>
+                                <span class="typing-dot"></span>
+                                typing...
+                            </span>
+                            <span class="last-seen" id="lastSeen">last seen recently</span>
+                        </div>
+                    </div>
+                    <div class="chat-header-right">
+                        <button class="icon-btn" id="searchMessagesBtn" title="Search Messages">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <button class="icon-btn" id="callBtn" title="Voice Call">
+                            <i class="fas fa-phone"></i>
+                        </button>
+                        <button class="icon-btn" id="videoCallBtn" title="Video Call">
+                            <i class="fas fa-video"></i>
+                        </button>
+                        <button class="icon-btn" id="chatMenuBtn" title="More Options">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Messages Container -->
+                <div class="messages-container" id="messagesContainer">
+                    <div class="date-separator">
+                        <span>Today</span>
+                    </div>
+                    <!-- Messages will be dynamically added here -->
+                </div>
+
+                <!-- Message Input Area -->
+                <div class="message-input-container">
+                    <button class="icon-btn" id="attachBtn" title="Attach File">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <button class="icon-btn" id="emojiBtn" title="Emoji">
+                        <i class="fas fa-smile"></i>
+                    </button>
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="messageInput" 
+                            placeholder="Type a message..." 
+                            rows="1"></textarea>
+                    </div>
+                    <button class="icon-btn" id="voiceBtn" title="Voice Message">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button class="send-btn" id="sendBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Chat Info Panel (Right Sidebar) -->
+        <aside class="chat-info-panel hidden" id="chatInfoPanel">
+            <div class="info-panel-header">
+                <h3>Contact Info</h3>
+                <button class="icon-btn" id="closeInfoPanel">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="info-panel-content">
+                <div class="contact-profile">
+                    <div class="avatar-xlarge" id="infoPanelAvatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3 id="infoPanelName">Contact Name</h3>
+                    <p id="infoPanelStatus">Online</p>
+                </div>
+
+                <div class="info-section">
+                    <h4>About</h4>
+                    <p id="infoPanelAbout">Hey there! I'm using Chat Simulator.</p>
+                </div>
+
+                <div class="info-section">
+                    <h4>Media, Links and Docs</h4>
+                    <div class="media-grid" id="mediaGrid">
+                        <!-- Media will be added dynamically -->
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h4>Actions</h4>
+                    <button class="info-action-btn">
+                        <i class="fas fa-bell-slash"></i> Mute Notifications
+                    </button>
+                    <button class="info-action-btn">
+                        <i class="fas fa-star"></i> Star Messages
+                    </button>
+                    <button class="info-action-btn danger">
+                        <i class="fas fa-trash"></i> Delete Chat
+                    </button>
+                    <button class="info-action-btn danger">
+                        <i class="fas fa-ban"></i> Block Contact
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Emoji Picker Modal -->
+    <div class="modal" id="emojiModal">
+        <div class="modal-content emoji-picker">
+            <div class="emoji-header">
+                <h3>Choose an Emoji</h3>
+                <button class="close-modal" id="closeEmojiModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="emoji-grid" id="emojiGrid">
+                <!-- Emojis will be generated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- New Chat Modal -->
+    <div class="modal" id="newChatModal">
+        <div class="modal-content new-chat-modal">
+            <div class="modal-header">
+                <h3>Start New Chat</h3>
+                <button class="close-modal" id="closeNewChatModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Contact Name</label>
+                    <input type="text" id="newContactName" placeholder="Enter contact name...">
+                </div>
+                <div class="form-group">
+                    <label>Avatar Color</label>
+                    <div class="color-picker" id="avatarColorPicker">
+                        <div class="color-option" data-color="#FF6B6B" style="background: #FF6B6B;"></div>
+                        <div class="color-option" data-color="#4ECDC4" style="background: #4ECDC4;"></div>
+                        <div class="color-option" data-color="#45B7D1" style="background: #45B7D1;"></div>
+                        <div class="color-option" data-color="#96CEB4" style="background: #96CEB4;"></div>
+                        <div class="color-option" data-color="#FFEAA7" style="background: #FFEAA7;"></div>
+                        <div class="color-option" data-color="#DFE6E9" style="background: #DFE6E9;"></div>
+                        <div class="color-option" data-color="#A29BFE" style="background: #A29BFE;"></div>
+                        <div class="color-option" data-color="#FD79A8" style="background: #FD79A8;"></div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Chat Type</label>
+                    <div class="chat-type-selector">
+                        <button class="chat-type-btn active" data-type="personal">
+                            <i class="fas fa-user"></i> Personal
+                        </button>
+                        <button class="chat-type-btn" data-type="group">
+                            <i class="fas fa-users"></i> Group
+                        </button>
+                    </div>
+                </div>
+                <button class="btn-primary full-width" id="createChatBtn">
+                    <i class="fas fa-plus-circle"></i> Create Chat
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content settings-modal">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button class="close-modal" id="closeSettingsModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-section">
+                    <h4><i class="fas fa-palette"></i> Appearance</h4>
+                    <div class="setting-item">
+                        <label>Theme</label>
+                        <div class="theme-selector">
+                            <button class="theme-btn active" data-theme="light">
+                                <i class="fas fa-sun"></i> Light
+                            </button>
+                            <button class="theme-btn" data-theme="dark">
+                                <i class="fas fa-moon"></i> Dark
+                            </button>
+                            <button class="theme-btn" data-theme="auto">
+                                <i class="fas fa-adjust"></i> Auto
+                            </button>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label>Accent Color</label>
+                        <div class="accent-color-picker">
+                            <div class="accent-option" data-accent="blue" style="background: #667eea;"></div>
+                            <div class="accent-option" data-accent="purple" style="background: #764ba2;"></div>
+                            <div class="accent-option" data-accent="pink" style="background: #f857a6;"></div>
+                            <div class="accent-option" data-accent="green" style="background: #56ab2f;"></div>
+                            <div class="accent-option" data-accent="orange" style="background: #f46b45;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h4><i class="fas fa-bell"></i> Notifications</h4>
+                    <div class="setting-item">
+                        <label>Message Notifications</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="messageNotifications" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>Sound Effects</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="soundEffects" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h4><i class="fas fa-keyboard"></i> Features</h4>
+                    <div class="setting-item">
+                        <label>Enter to Send</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="enterToSend" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>Show Typing Indicator</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="showTyping" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>Auto-Reply Bot</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="autoReply" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h4><i class="fas fa-user-circle"></i> Profile</h4>
+                    <div class="setting-item">
+                        <label>Your Name</label>
+                        <input type="text" id="userName" placeholder="Enter your name...">
+                    </div>
+                    <div class="setting-item">
+                        <label>Status Message</label>
+                        <input type="text" id="userStatus" placeholder="What's on your mind?">
+                    </div>
+                </div>
+
+                <button class="btn-primary full-width" id="saveSettingsBtn">
+                    <i class="fas fa-save"></i> Save Settings
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Context Menu -->
+    <div class="context-menu hidden" id="messageContextMenu">
+        <button class="context-menu-item" data-action="reply">
+            <i class="fas fa-reply"></i> Reply
+        </button>
+        <button class="context-menu-item" data-action="forward">
+            <i class="fas fa-share"></i> Forward
+        </button>
+        <button class="context-menu-item" data-action="copy">
+            <i class="fas fa-copy"></i> Copy
+        </button>
+        <button class="context-menu-item" data-action="star">
+            <i class="fas fa-star"></i> Star
+        </button>
+        <button class="context-menu-item danger" data-action="delete">
+            <i class="fas fa-trash"></i> Delete
+        </button>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="notification-toast" id="notificationToast">
+        <i class="fas fa-bell"></i>
+        <div class="notification-content">
+            <strong id="notificationTitle">New Message</strong>
+            <p id="notificationText">You have a new message!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

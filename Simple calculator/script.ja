@@ -1,0 +1,43 @@
+const display = document.getElementById('display');
+
+// Adds numbers/operators to the display
+function append(value) {
+    display.value += value;
+}
+
+// Clears the entire screen
+function clearDisplay() {
+    display.value = "";
+}
+
+// Removes the last character
+function backspace() {
+    display.value = display.value.slice(0, -1);
+}
+
+// The core calculation logic
+function calculate() {
+    try {
+        let expression = display.value;
+
+        // Auto-close parentheses for the user
+        const openBrackets = (expression.match(/\(/g) || []).length;
+        const closeBrackets = (expression.match(/\)/g) || []).length;
+        for (let i = 0; i < openBrackets - closeBrackets; i++) {
+            expression += ')';
+        }
+
+        // Evaluate the string
+        let result = eval(expression);
+        
+        // Handle floating point precision (e.g., 0.1 + 0.2)
+        if (!Number.isInteger(result)) {
+            result = result.toFixed(8).replace(/\.?0+$/, "");
+        }
+        
+        display.value = result;
+    } catch (error) {
+        display.value = "Error";
+        setTimeout(clearDisplay, 1500);
+    }
+}

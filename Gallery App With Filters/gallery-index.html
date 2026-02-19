@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Image Gallery</title>
+    <link rel="stylesheet" href="gallery-style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">🖼️</span>
+                <h1>PhotoVault</h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" id="uploadBtn" title="Upload Images">
+                    <span>📤</span>
+                </button>
+                <button class="btn-icon" id="themeToggle" title="Toggle Theme">
+                    <span>🌙</span>
+                </button>
+                <button class="btn-icon" id="gridToggle" title="Change Layout">
+                    <span>⊞</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="search-section">
+                <input type="text" id="searchInput" placeholder="🔍 Search images..." class="search-input">
+            </div>
+
+            <!-- Category Filters -->
+            <div class="filter-section">
+                <h3 class="filter-title">Categories</h3>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">
+                        <span class="filter-icon">🖼️</span>
+                        All Images
+                        <span class="count" id="countAll">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="nature">
+                        <span class="filter-icon">🌿</span>
+                        Nature
+                        <span class="count" id="countNature">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="architecture">
+                        <span class="filter-icon">🏛️</span>
+                        Architecture
+                        <span class="count" id="countArchitecture">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="animals">
+                        <span class="filter-icon">🐾</span>
+                        Animals
+                        <span class="count" id="countAnimals">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="food">
+                        <span class="filter-icon">🍔</span>
+                        Food
+                        <span class="count" id="countFood">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="travel">
+                        <span class="filter-icon">✈️</span>
+                        Travel
+                        <span class="count" id="countTravel">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="people">
+                        <span class="filter-icon">👥</span>
+                        People
+                        <span class="count" id="countPeople">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="technology">
+                        <span class="filter-icon">💻</span>
+                        Technology
+                        <span class="count" id="countTechnology">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="favorites">
+                        <span class="filter-icon">⭐</span>
+                        Favorites
+                        <span class="count" id="countFavorites">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sort & View Options -->
+            <div class="filter-section">
+                <h3 class="filter-title">Sort By</h3>
+                <select id="sortBy" class="sort-select">
+                    <option value="recent">Recently Added</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="name">Name (A-Z)</option>
+                    <option value="name-desc">Name (Z-A)</option>
+                    <option value="size">File Size</option>
+                </select>
+            </div>
+
+            <!-- Color Filters -->
+            <div class="filter-section">
+                <h3 class="filter-title">Filter by Color</h3>
+                <div class="color-filters">
+                    <button class="color-btn active" data-color="all" title="All Colors">
+                        <span class="color-all"></span>
+                    </button>
+                    <button class="color-btn" data-color="red" style="background: #ef4444;" title="Red"></button>
+                    <button class="color-btn" data-color="orange" style="background: #f97316;" title="Orange"></button>
+                    <button class="color-btn" data-color="yellow" style="background: #eab308;" title="Yellow"></button>
+                    <button class="color-btn" data-color="green" style="background: #22c55e;" title="Green"></button>
+                    <button class="color-btn" data-color="blue" style="background: #3b82f6;" title="Blue"></button>
+                    <button class="color-btn" data-color="purple" style="background: #a855f7;" title="Purple"></button>
+                    <button class="color-btn" data-color="pink" style="background: #ec4899;" title="Pink"></button>
+                    <button class="color-btn" data-color="black" style="background: #1f2937;" title="Black"></button>
+                </div>
+            </div>
+
+            <!-- Gallery Stats -->
+            <div class="filter-section stats-section">
+                <h3 class="filter-title">Gallery Stats</h3>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Images</span>
+                        <span class="stat-value" id="totalImages">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Size</span>
+                        <span class="stat-value" id="totalSize">0 MB</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Gallery Content -->
+        <main class="gallery-content">
+            <div class="gallery-header">
+                <h2 id="galleryTitle">All Images</h2>
+                <div class="gallery-controls">
+                    <div class="view-modes">
+                        <button class="view-btn active" data-view="grid" title="Grid View">
+                            <span>⊞</span>
+                        </button>
+                        <button class="view-btn" data-view="masonry" title="Masonry View">
+                            <span>▦</span>
+                        </button>
+                        <button class="view-btn" data-view="list" title="List View">
+                            <span>☰</span>
+                        </button>
+                    </div>
+                    <button class="btn-primary" id="selectModeBtn">
+                        <span>☑️</span> Select Mode
+                    </button>
+                    <button class="btn-secondary" id="slideshowBtn">
+                        <span>▶️</span> Slideshow
+                    </button>
+                </div>
+            </div>
+
+            <!-- Selection Mode Actions -->
+            <div class="selection-actions" id="selectionActions">
+                <span id="selectedCount">0 selected</span>
+                <div class="selection-buttons">
+                    <button class="btn-icon" id="downloadSelectedBtn" title="Download Selected">
+                        <span>💾</span>
+                    </button>
+                    <button class="btn-icon" id="deleteSelectedBtn" title="Delete Selected">
+                        <span>🗑️</span>
+                    </button>
+                    <button class="btn-icon" id="favoriteSelectedBtn" title="Add to Favorites">
+                        <span>⭐</span>
+                    </button>
+                    <button class="btn-secondary" id="cancelSelectBtn">Cancel</button>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Images will be dynamically inserted here -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <span class="empty-icon">📸</span>
+                <h3>No Images Yet</h3>
+                <p>Upload your first image to get started!</p>
+                <button class="btn-primary" id="emptyUploadBtn">
+                    <span>📤</span> Upload Images
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="closeLightbox">&times;</button>
+            <button class="lightbox-nav lightbox-prev" id="prevImage">‹</button>
+            <button class="lightbox-nav lightbox-next" id="nextImage">›</button>
+            
+            <img src="" alt="" id="lightboxImage" class="lightbox-image">
+            
+            <div class="lightbox-info">
+                <h3 id="lightboxTitle">Image Title</h3>
+                <div class="lightbox-meta">
+                    <span id="lightboxCategory">Category</span>
+                    <span id="lightboxSize">Size</span>
+                    <span id="lightboxDate">Date</span>
+                </div>
+                <div class="lightbox-actions">
+                    <button class="btn-icon" id="lightboxFavorite" title="Add to Favorites">
+                        <span>☆</span>
+                    </button>
+                    <button class="btn-icon" id="lightboxDownload" title="Download">
+                        <span>💾</span>
+                    </button>
+                    <button class="btn-icon" id="lightboxShare" title="Share">
+                        <span>🔗</span>
+                    </button>
+                    <button class="btn-icon" id="lightboxDelete" title="Delete">
+                        <span>🗑️</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Upload Images</h3>
+                <button class="modal-close" id="closeUploadModal">&times;</button>
+            </div>
+            <div class="upload-area" id="uploadArea">
+                <input type="file" id="fileInput" multiple accept="image/*" hidden>
+                <div class="upload-content">
+                    <span class="upload-icon">📤</span>
+                    <h4>Drag & Drop Images Here</h4>
+                    <p>or</p>
+                    <button class="btn-primary" id="browseBtn">Browse Files</button>
+                    <p class="upload-hint">Supports: JPG, PNG, GIF, WebP</p>
+                </div>
+            </div>
+            <div class="upload-preview" id="uploadPreview"></div>
+        </div>
+    </div>
+
+    <!-- Image Details Modal -->
+    <div class="modal" id="detailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Image Details</h3>
+                <button class="modal-close" id="closeDetailsModal">&times;</button>
+            </div>
+            <div class="details-content">
+                <div class="detail-row">
+                    <label>Image Name:</label>
+                    <input type="text" id="detailName" class="detail-input">
+                </div>
+                <div class="detail-row">
+                    <label>Category:</label>
+                    <select id="detailCategory" class="detail-select">
+                        <option value="nature">🌿 Nature</option>
+                        <option value="architecture">🏛️ Architecture</option>
+                        <option value="animals">🐾 Animals</option>
+                        <option value="food">🍔 Food</option>
+                        <option value="travel">✈️ Travel</option>
+                        <option value="people">👥 People</option>
+                        <option value="technology">💻 Technology</option>
+                    </select>
+                </div>
+                <div class="detail-row">
+                    <label>Color Tag:</label>
+                    <select id="detailColor" class="detail-select">
+                        <option value="">No Color</option>
+                        <option value="red">🔴 Red</option>
+                        <option value="orange">🟠 Orange</option>
+                        <option value="yellow">🟡 Yellow</option>
+                        <option value="green">🟢 Green</option>
+                        <option value="blue">🔵 Blue</option>
+                        <option value="purple">🟣 Purple</option>
+                        <option value="pink">🩷 Pink</option>
+                        <option value="black">⚫ Black</option>
+                    </select>
+                </div>
+                <div class="detail-row">
+                    <label>Tags:</label>
+                    <input type="text" id="detailTags" class="detail-input" placeholder="Add tags (comma separated)">
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-secondary" id="cancelDetailsBtn">Cancel</button>
+                    <button class="btn-primary" id="saveDetailsBtn">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content small">
+            <h3>Delete Image?</h3>
+            <p>Are you sure you want to delete this image? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancelDeleteBtn">Cancel</button>
+                <button class="btn-danger" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slideshow Modal -->
+    <div class="slideshow-modal" id="slideshowModal">
+        <button class="slideshow-close" id="closeSlideshowBtn">&times;</button>
+        <img src="" alt="" id="slideshowImage" class="slideshow-image">
+        <div class="slideshow-controls">
+            <button class="slideshow-btn" id="slideshowPrev">‹</button>
+            <button class="slideshow-btn" id="slideshowPlayPause">⏸️</button>
+            <button class="slideshow-btn" id="slideshowNext">›</button>
+        </div>
+        <div class="slideshow-info">
+            <span id="slideshowCounter">1 / 10</span>
+        </div>
+    </div>
+
+    <script src="gallery-script.js"></script>
+</body>
+</html>

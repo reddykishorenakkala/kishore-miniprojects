@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Profile Finder</title>
+    <link rel="stylesheet" href="github-style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">
+                    <svg height="32" width="32" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                    </svg>
+                </span>
+                <h1>GitHub Finder</h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" id="historyBtn" title="Search History">
+                    <span>📜</span>
+                </button>
+                <button class="btn-icon" id="bookmarksBtn" title="Bookmarks">
+                    <span>⭐</span>
+                </button>
+                <button class="btn-icon" id="compareBtn" title="Compare Users">
+                    <span>⚖️</span>
+                </button>
+                <button class="btn-icon" id="themeToggle" title="Toggle Theme">
+                    <span>🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <h2 class="search-title">Find GitHub Developers</h2>
+                <p class="search-subtitle">Search for any GitHub user and explore their profile, repositories, and stats</p>
+                
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Enter GitHub username..."
+                        autocomplete="off"
+                    >
+                    <button class="btn-search" id="searchBtn">
+                        <span class="search-icon">🔍</span>
+                        Search
+                    </button>
+                </div>
+
+                <div class="search-suggestions" id="searchSuggestions"></div>
+
+                <div class="quick-actions">
+                    <button class="quick-btn" data-user="torvalds">
+                        <span>👨‍💻</span> Linus Torvalds
+                    </button>
+                    <button class="quick-btn" data-user="gaearon">
+                        <span>⚛️</span> Dan Abramov
+                    </button>
+                    <button class="quick-btn" data-user="tj">
+                        <span>🚀</span> TJ Holowaychuk
+                    </button>
+                    <button class="quick-btn" data-user="addyosmani">
+                        <span>📱</span> Addy Osmani
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <div class="loading" id="loading">
+            <div class="loading-spinner"></div>
+            <p>Loading profile...</p>
+        </div>
+
+        <!-- Error State -->
+        <div class="error-message" id="errorMessage">
+            <span class="error-icon">❌</span>
+            <h3>User Not Found</h3>
+            <p>The GitHub user you're looking for doesn't exist. Please try another username.</p>
+        </div>
+
+        <!-- Profile Section -->
+        <section class="profile-section" id="profileSection">
+            <!-- User Card -->
+            <div class="user-card">
+                <div class="user-header">
+                    <img src="" alt="User Avatar" id="userAvatar" class="user-avatar">
+                    <div class="user-badge" id="userBadge"></div>
+                </div>
+                
+                <div class="user-info">
+                    <h2 id="userName" class="user-name"></h2>
+                    <p id="userLogin" class="user-login"></p>
+                    <p id="userBio" class="user-bio"></p>
+                    
+                    <div class="user-meta">
+                        <div class="meta-item" id="userLocation">
+                            <span class="meta-icon">📍</span>
+                            <span class="meta-text"></span>
+                        </div>
+                        <div class="meta-item" id="userCompany">
+                            <span class="meta-icon">🏢</span>
+                            <span class="meta-text"></span>
+                        </div>
+                        <div class="meta-item" id="userBlog">
+                            <span class="meta-icon">🔗</span>
+                            <a class="meta-link" href="" target="_blank"></a>
+                        </div>
+                        <div class="meta-item" id="userTwitter">
+                            <span class="meta-icon">🐦</span>
+                            <a class="meta-link" href="" target="_blank"></a>
+                        </div>
+                        <div class="meta-item" id="userEmail">
+                            <span class="meta-icon">📧</span>
+                            <span class="meta-text"></span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-icon">📅</span>
+                            <span class="meta-text" id="userJoined"></span>
+                        </div>
+                    </div>
+
+                    <div class="user-stats">
+                        <div class="stat-card">
+                            <span class="stat-value" id="statRepos">0</span>
+                            <span class="stat-label">Repositories</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="statFollowers">0</span>
+                            <span class="stat-label">Followers</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="statFollowing">0</span>
+                            <span class="stat-label">Following</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="statGists">0</span>
+                            <span class="stat-label">Gists</span>
+                        </div>
+                    </div>
+
+                    <div class="user-actions">
+                        <button class="btn-primary" id="viewProfileBtn">
+                            <span>🔗</span> View GitHub Profile
+                        </button>
+                        <button class="btn-secondary" id="bookmarkBtn">
+                            <span id="bookmarkIcon">☆</span> Bookmark
+                        </button>
+                        <button class="btn-secondary" id="shareBtn">
+                            <span>📤</span> Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs Section -->
+            <div class="tabs-container">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="repositories">
+                        <span>📦</span> Repositories
+                    </button>
+                    <button class="tab-btn" data-tab="activity">
+                        <span>📊</span> Activity
+                    </button>
+                    <button class="tab-btn" data-tab="languages">
+                        <span>💻</span> Languages
+                    </button>
+                    <button class="tab-btn" data-tab="followers">
+                        <span>👥</span> Followers
+                    </button>
+                </div>
+
+                <!-- Repositories Tab -->
+                <div class="tab-content active" id="repositories">
+                    <div class="repos-controls">
+                        <div class="repos-search">
+                            <input type="text" id="repoSearchInput" placeholder="Search repositories..." class="repo-search-input">
+                        </div>
+                        <select id="repoSort" class="repo-sort">
+                            <option value="updated">Recently Updated</option>
+                            <option value="stars">Most Stars</option>
+                            <option value="forks">Most Forks</option>
+                            <option value="name">Name (A-Z)</option>
+                        </select>
+                    </div>
+                    <div id="repositoriesList" class="repos-list"></div>
+                </div>
+
+                <!-- Activity Tab -->
+                <div class="tab-content" id="activity">
+                    <div class="activity-stats">
+                        <div class="activity-card">
+                            <h4>Contribution Stats</h4>
+                            <div class="contribution-grid" id="contributionGrid"></div>
+                        </div>
+                        <div class="activity-card">
+                            <h4>Recent Activity</h4>
+                            <div id="recentActivity" class="activity-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Languages Tab -->
+                <div class="tab-content" id="languages">
+                    <div class="languages-container">
+                        <canvas id="languagesChart"></canvas>
+                        <div id="languagesList" class="languages-list"></div>
+                    </div>
+                </div>
+
+                <!-- Followers Tab -->
+                <div class="tab-content" id="followers">
+                    <div class="followers-controls">
+                        <button class="follower-type-btn active" data-type="followers">
+                            Followers (<span id="followersCount">0</span>)
+                        </button>
+                        <button class="follower-type-btn" data-type="following">
+                            Following (<span id="followingCount">0</span>)
+                        </button>
+                    </div>
+                    <div id="followersList" class="followers-grid"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- History Modal -->
+    <div class="modal" id="historyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Search History</h3>
+                <button class="modal-close" id="closeHistoryModal">&times;</button>
+            </div>
+            <div class="history-list" id="historyList"></div>
+            <button class="btn-secondary" id="clearHistoryBtn">Clear All History</button>
+        </div>
+    </div>
+
+    <!-- Bookmarks Modal -->
+    <div class="modal" id="bookmarksModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Bookmarked Users</h3>
+                <button class="modal-close" id="closeBookmarksModal">&times;</button>
+            </div>
+            <div class="bookmarks-list" id="bookmarksList"></div>
+        </div>
+    </div>
+
+    <!-- Compare Modal -->
+    <div class="modal" id="compareModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>Compare Users</h3>
+                <button class="modal-close" id="closeCompareModal">&times;</button>
+            </div>
+            <div class="compare-inputs">
+                <input type="text" id="compareUser1" placeholder="First username" class="compare-input">
+                <span class="vs-text">VS</span>
+                <input type="text" id="compareUser2" placeholder="Second username" class="compare-input">
+                <button class="btn-primary" id="compareBtn2">Compare</button>
+            </div>
+            <div id="compareResults" class="compare-results"></div>
+        </div>
+    </div>
+
+    <!-- Share Modal -->
+    <div class="modal" id="shareModal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h3>Share Profile</h3>
+                <button class="modal-close" id="closeShareModal">&times;</button>
+            </div>
+            <div class="share-options">
+                <input type="text" id="shareLink" class="share-link" readonly>
+                <button class="btn-primary" id="copyLinkBtn">
+                    <span>📋</span> Copy Link
+                </button>
+            </div>
+            <div class="share-buttons">
+                <button class="share-btn twitter" id="shareTwitter">
+                    <span>🐦</span> Twitter
+                </button>
+                <button class="share-btn linkedin" id="shareLinkedin">
+                    <span>💼</span> LinkedIn
+                </button>
+                <button class="share-btn email" id="shareEmail">
+                    <span>📧</span> Email
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="github-script.js"></script>
+</body>
+</html>

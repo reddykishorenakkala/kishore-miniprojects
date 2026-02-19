@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Market Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>TradeView</span>
+            </div>
+
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search stocks...">
+                <div id="searchResults" class="search-results hidden"></div>
+            </div>
+
+            <div class="menu-section">
+                <h3>My Watchlist</h3>
+                <ul id="watchlist" class="watchlist-items">
+                    <!-- Watchlist items will be injected here -->
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header>
+                <div class="market-status">
+                    <span class="status-dot live"></span>
+                    <span>Market Open</span>
+                </div>
+                <div class="user-profile">
+                    <span>Welcome, Trader</span>
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                </div>
+            </header>
+
+            <!-- Stock Detail View -->
+            <section class="stock-detail">
+                <div class="stock-header">
+                    <div class="stock-info">
+                        <h1 id="stockName">Apple Inc.</h1>
+                        <span id="stockSymbol" class="badge">AAPL</span>
+                    </div>
+                    <div class="stock-price-container">
+                        <h2 id="currentPrice">$150.00</h2>
+                        <span id="priceChange" class="change positive">+1.25%</span>
+                    </div>
+                </div>
+
+                <div class="chart-container glass-panel">
+                    <canvas id="stockChart"></canvas>
+                    <div class="chart-controls">
+                        <button class="time-btn active" data-time="1D">1D</button>
+                        <button class="time-btn" data-time="1W">1W</button>
+                        <button class="time-btn" data-time="1M">1M</button>
+                        <button class="time-btn" data-time="1Y">1Y</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Key Statistics Grid -->
+            <section class="stats-grid">
+                <div class="card glass-panel">
+                    <h3>Open</h3>
+                    <p id="statOpen">--</p>
+                </div>
+                <div class="card glass-panel">
+                    <h3>High</h3>
+                    <p id="statHigh">--</p>
+                </div>
+                <div class="card glass-panel">
+                    <h3>Low</h3>
+                    <p id="statLow">--</p>
+                </div>
+                <div class="card glass-panel">
+                    <h3>Vol</h3>
+                    <p id="statVol">--</p>
+                </div>
+                <div class="card glass-panel">
+                    <h3>Mkt Cap</h3>
+                    <p id="statMktCap">--</p>
+                </div>
+                <div class="card glass-panel">
+                    <h3>P/E Ratio</h3>
+                    <p id="statPE">--</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Right Panel: Market Overview -->
+        <aside class="market-overview">
+            <h3>Top Movers</h3>
+            <div class="movers-list" id="topMovers">
+                <!-- Top movers injected here -->
+            </div>
+
+            <h3>News Feed</h3>
+            <div class="news-list">
+                <div class="news-item">
+                    <span class="news-source">Bloomberg • 2h</span>
+                    <p>Tech giants report quarterly earnings beating expectations.</p>
+                </div>
+                <div class="news-item">
+                    <span class="news-source">Reuters • 4h</span>
+                    <p>Federal Reserve signals potential rate pauses.</p>
+                </div>
+                <div class="news-item">
+                    <span class="news-source">CNBC • 5h</span>
+                    <p>Oil prices surge amidst global supply concerns.</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
